@@ -1,0 +1,10966 @@
+{
+ "schemas": {
+  "StoreMenuItemUpdateRequest": {
+   "properties": {
+    "categoryId": {
+     "type": "integer",
+     "format": "int64"
+    },
+    "menuName": {
+     "type": "string",
+     "maxLength": 150,
+     "minLength": 0
+    },
+    "description": {
+     "type": "string",
+     "maxLength": 1000,
+     "minLength": 0
+    },
+    "salePrice": {
+     "type": "number"
+    },
+    "menuImageFileId": {
+     "type": "integer",
+     "format": "int64"
+    },
+    "displayOrder": {
+     "type": "integer",
+     "format": "int32",
+     "maximum": 999999
+    }
+   },
+   "required": [
+    "menuName",
+    "salePrice"
+   ]
+  },
+  "StoreMenuItemResponse": {
+   "properties": {
+    "id": {
+     "type": "integer",
+     "format": "int64"
+    },
+    "storeId": {
+     "type": "integer",
+     "format": "int64"
+    },
+    "categoryId": {
+     "type": "integer",
+     "format": "int64"
+    },
+    "categoryName": {
+     "type": "string"
+    },
+    "menuCode": {
+     "type": "string"
+    },
+    "menuName": {
+     "type": "string"
+    },
+    "description": {
+     "type": "string"
+    },
+    "salePrice": {
+     "type": "number"
+    },
+    "menuImageFileId": {
+     "type": "integer",
+     "format": "int64"
+    },
+    "available": {
+     "type": "boolean"
+    },
+    "displayOrder": {
+     "type": "integer",
+     "format": "int32"
+    },
+    "createdBy": {
+     "type": "integer",
+     "format": "int64"
+    },
+    "updatedBy": {
+     "type": "integer",
+     "format": "int64"
+    },
+    "createdAt": {
+     "type": "string",
+     "format": "date-time"
+    },
+    "updatedAt": {
+     "type": "string",
+     "format": "date-time"
+    }
+   }
+  },
+  "StoreMenuCategoryRequest": {
+   "properties": {
+    "categoryName": {
+     "type": "string",
+     "maxLength": 100,
+     "minLength": 0
+    },
+    "displayOrder": {
+     "type": "integer",
+     "format": "int32",
+     "maximum": 999999
+    }
+   },
+   "required": [
+    "categoryName"
+   ]
+  },
+  "StoreMenuCategoryResponse": {
+   "properties": {
+    "id": {
+     "type": "integer",
+     "format": "int64"
+    },
+    "storeId": {
+     "type": "integer",
+     "format": "int64"
+    },
+    "categoryName": {
+     "type": "string"
+    },
+    "displayOrder": {
+     "type": "integer",
+     "format": "int32"
+    },
+    "active": {
+     "type": "boolean"
+    },
+    "itemCount": {
+     "type": "integer",
+     "format": "int64"
+    },
+    "createdBy": {
+     "type": "integer",
+     "format": "int64"
+    },
+    "updatedBy": {
+     "type": "integer",
+     "format": "int64"
+    },
+    "createdAt": {
+     "type": "string",
+     "format": "date-time"
+    },
+    "updatedAt": {
+     "type": "string",
+     "format": "date-time"
+    }
+   }
+  },
+  "StoreTenantStoreUpdateRequest": {
+   "properties": {
+    "storeBrandId": {
+     "type": "integer",
+     "format": "int64"
+    },
+    "storeName": {
+     "type": "string",
+     "maxLength": 150,
+     "minLength": 0
+    },
+    "storeType": {
+     "type": "string",
+     "enum": [
+      "RESTAURANT",
+      "CAFE"
+     ]
+    },
+    "location": {
+     "type": "string",
+     "maxLength": 200,
+     "minLength": 0
+    },
+    "leaseStartDate": {
+     "type": "string",
+     "format": "date"
+    },
+    "leaseEndDate": {
+     "type": "string",
+     "format": "date"
+    },
+    "monthlyRent": {
+     "type": "number"
+    },
+    "externalTenant": {
+     "type": "boolean"
+    },
+    "managerName": {
+     "type": "string",
+     "maxLength": 100,
+     "minLength": 0
+    },
+    "managerPhone": {
+     "type": "string",
+     "maxLength": 30,
+     "minLength": 0
+    },
+    "memo": {
+     "type": "string",
+     "maxLength": 500,
+     "minLength": 0
+    }
+   },
+   "required": [
+    "externalTenant",
+    "storeName",
+    "storeType"
+   ]
+  },
+  "StoreTenantStoreResponse": {
+   "properties": {
+    "id": {
+     "type": "integer",
+     "format": "int64"
+    },
+    "golfCourseId": {
+     "type": "integer",
+     "format": "int64"
+    },
+    "golfCourseName": {
+     "type": "string"
+    },
+    "storeBrandId": {
+     "type": "integer",
+     "format": "int64"
+    },
+    "storeBrandName": {
+     "type": "string"
+    },
+    "storeCode": {
+     "type": "string"
+    },
+    "storeName": {
+     "type": "string"
+    },
+    "storeType": {
+     "type": "string",
+     "enum": [
+      "RESTAURANT",
+      "CAFE"
+     ]
+    },
+    "location": {
+     "type": "string"
+    },
+    "leaseStartDate": {
+     "type": "string",
+     "format": "date"
+    },
+    "leaseEndDate": {
+     "type": "string",
+     "format": "date"
+    },
+    "leaseDaysRemaining": {
+     "type": "integer",
+     "format": "int64"
+    },
+    "monthlyRent": {
+     "type": "number"
+    },
+    "status": {
+     "type": "string",
+     "enum": [
+      "ACTIVE",
+      "INACTIVE",
+      "SUSPENDED",
+      "CLOSED"
+     ]
+    },
+    "externalTenant": {
+     "type": "boolean"
+    },
+    "managerName": {
+     "type": "string"
+    },
+    "managerPhone": {
+     "type": "string"
+    },
+    "memo": {
+     "type": "string"
+    },
+    "createdBy": {
+     "type": "integer",
+     "format": "int64"
+    },
+    "updatedBy": {
+     "type": "integer",
+     "format": "int64"
+    },
+    "createdAt": {
+     "type": "string",
+     "format": "date-time"
+    },
+    "updatedAt": {
+     "type": "string",
+     "format": "date-time"
+    }
+   }
+  },
+  "TeeTimeUpdateRequest": {
+   "properties": {
+    "holeType": {
+     "type": "string",
+     "pattern": "9H|18H|27H|36H"
+    },
+    "capacity": {
+     "type": "integer",
+     "format": "int32",
+     "maximum": 8,
+     "minimum": 1
+    },
+    "greenFee": {
+     "type": "number",
+     "minimum": 0
+    }
+   },
+   "required": [
+    "capacity",
+    "holeType"
+   ]
+  },
+  "TeeTimeReservationSummary": {
+   "properties": {
+    "reservationId": {
+     "type": "integer",
+     "format": "int64"
+    },
+    "reservationNo": {
+     "type": "string"
+    },
+    "status": {
+     "type": "string"
+    },
+    "playerCount": {
+     "type": "integer",
+     "format": "int32"
+    },
+    "memberId": {
+     "type": "integer",
+     "format": "int64"
+    },
+    "memberName": {
+     "type": "string"
+    },
+    "memberPhone": {
+     "type": "string"
+    }
+   }
+  },
+  "TeeTimeResponse": {
+   "properties": {
+    "id": {
+     "type": "integer",
+     "format": "int64"
+    },
+    "golfCourseId": {
+     "type": "integer",
+     "format": "int64"
+    },
+    "golfCourseName": {
+     "type": "string"
+    },
+    "course": {
+     "type": "string"
+    },
+    "playDate": {
+     "type": "string",
+     "format": "date"
+    },
+    "startTime": {
+     "type": "string"
+    },
+    "holeType": {
+     "type": "string"
+    },
+    "capacity": {
+     "type": "integer",
+     "format": "int32"
+    },
+    "greenFee": {
+     "type": "number"
+    },
+    "status": {
+     "type": "string",
+     "enum": [
+      "OPEN",
+      "BOOKED",
+      "BLOCKED",
+      "CLOSED"
+     ]
+    },
+    "version": {
+     "type": "integer",
+     "format": "int64"
+    },
+    "reservation": {
+     "$ref": "#/components/schemas/TeeTimeReservationSummary"
+    }
+   }
+  },
+  "StoreBrandUpdateRequest": {
+   "properties": {
+    "brandName": {
+     "type": "string",
+     "maxLength": 150,
+     "minLength": 0
+    },
+    "businessName": {
+     "type": "string",
+     "maxLength": 200,
+     "minLength": 0
+    },
+    "businessRegistrationNo": {
+     "type": "string",
+     "maxLength": 30,
+     "minLength": 0,
+     "pattern": "\\s*([0-9]+(-[0-9]+)*)?\\s*"
+    },
+    "contactName": {
+     "type": "string",
+     "maxLength": 100,
+     "minLength": 0
+    },
+    "contactPhone": {
+     "type": "string",
+     "maxLength": 30,
+     "minLength": 0
+    },
+    "contactEmail": {
+     "type": "string",
+     "format": "email",
+     "maxLength": 255,
+     "minLength": 0
+    }
+   },
+   "required": [
+    "brandName"
+   ]
+  },
+  "StoreBrandResponse": {
+   "properties": {
+    "id": {
+     "type": "integer",
+     "format": "int64"
+    },
+    "brandCode": {
+     "type": "string"
+    },
+    "brandName": {
+     "type": "string"
+    },
+    "businessName": {
+     "type": "string"
+    },
+    "businessRegistrationNo": {
+     "type": "string"
+    },
+    "contactName": {
+     "type": "string"
+    },
+    "contactPhone": {
+     "type": "string"
+    },
+    "contactEmail": {
+     "type": "string"
+    },
+    "active": {
+     "type": "boolean"
+    },
+    "storeCounts": {
+     "type": "object",
+     "additionalProperties": {
+      "type": "integer",
+      "format": "int64"
+     }
+    },
+    "totalStores": {
+     "type": "integer",
+     "format": "int64"
+    },
+    "createdBy": {
+     "type": "integer",
+     "format": "int64"
+    },
+    "updatedBy": {
+     "type": "integer",
+     "format": "int64"
+    },
+    "createdAt": {
+     "type": "string",
+     "format": "date-time"
+    },
+    "updatedAt": {
+     "type": "string",
+     "format": "date-time"
+    }
+   }
+  },
+  "HrStaffRequest": {
+   "properties": {
+    "staffNo": {
+     "type": "string",
+     "maxLength": 30,
+     "minLength": 0
+    },
+    "name": {
+     "type": "string",
+     "maxLength": 100,
+     "minLength": 0
+    },
+    "adminUserId": {
+     "type": "integer",
+     "format": "int64"
+    },
+    "department": {
+     "type": "string",
+     "maxLength": 100,
+     "minLength": 0
+    },
+    "positionName": {
+     "type": "string",
+     "maxLength": 100,
+     "minLength": 0
+    },
+    "phone": {
+     "type": "string",
+     "maxLength": 30,
+     "minLength": 0
+    },
+    "email": {
+     "type": "string",
+     "format": "email",
+     "maxLength": 255,
+     "minLength": 0
+    },
+    "hireDate": {
+     "type": "string",
+     "format": "date"
+    }
+   },
+   "required": [
+    "name",
+    "staffNo"
+   ]
+  },
+  "HrStaffResponse": {
+   "properties": {
+    "id": {
+     "type": "integer",
+     "format": "int64"
+    },
+    "staffNo": {
+     "type": "string"
+    },
+    "name": {
+     "type": "string"
+    },
+    "adminUserId": {
+     "type": "integer",
+     "format": "int64"
+    },
+    "department": {
+     "type": "string"
+    },
+    "positionName": {
+     "type": "string"
+    },
+    "phone": {
+     "type": "string"
+    },
+    "email": {
+     "type": "string"
+    },
+    "hireDate": {
+     "type": "string",
+     "format": "date"
+    },
+    "status": {
+     "type": "string",
+     "enum": [
+      "ACTIVE",
+      "ON_LEAVE",
+      "RESIGNED"
+     ]
+    },
+    "createdAt": {
+     "type": "string",
+     "format": "date-time"
+    },
+    "updatedAt": {
+     "type": "string",
+     "format": "date-time"
+    }
+   }
+  },
+  "HrShiftUpdateRequest": {
+   "properties": {
+    "workDate": {
+     "type": "string",
+     "format": "date"
+    },
+    "scheduledStart": {
+     "type": "string"
+    },
+    "scheduledEnd": {
+     "type": "string"
+    },
+    "memo": {
+     "type": "string",
+     "maxLength": 500,
+     "minLength": 0
+    }
+   },
+   "required": [
+    "scheduledEnd",
+    "scheduledStart",
+    "workDate"
+   ]
+  },
+  "HrShiftResponse": {
+   "properties": {
+    "id": {
+     "type": "integer",
+     "format": "int64"
+    },
+    "staffId": {
+     "type": "integer",
+     "format": "int64"
+    },
+    "staffNo": {
+     "type": "string"
+    },
+    "staffName": {
+     "type": "string"
+    },
+    "workDate": {
+     "type": "string",
+     "format": "date"
+    },
+    "scheduledStart": {
+     "type": "string"
+    },
+    "scheduledEnd": {
+     "type": "string"
+    },
+    "overnight": {
+     "type": "boolean"
+    },
+    "actualStart": {
+     "type": "string",
+     "format": "date-time"
+    },
+    "actualEnd": {
+     "type": "string",
+     "format": "date-time"
+    },
+    "status": {
+     "type": "string",
+     "enum": [
+      "SCHEDULED",
+      "WORKED",
+      "ABSENT",
+      "CANCELLED"
+     ]
+    },
+    "memo": {
+     "type": "string"
+    }
+   }
+  },
+  "BillingServiceFeeUpdateRequest": {
+   "properties": {
+    "feeType": {
+     "type": "string",
+     "enum": [
+      "CADDIE_FEE",
+      "CART_FEE",
+      "RENTAL",
+      "LOCKER",
+      "ETC"
+     ]
+    },
+    "name": {
+     "type": "string",
+     "maxLength": 100,
+     "minLength": 0
+    },
+    "chargeUnit": {
+     "type": "string",
+     "enum": [
+      "TEAM",
+      "PLAYER"
+     ]
+    },
+    "holeBasis": {
+     "type": "integer",
+     "format": "int32"
+    },
+    "amount": {
+     "type": "number"
+    },
+    "validFrom": {
+     "type": "string",
+     "format": "date"
+    },
+    "validTo": {
+     "type": "string",
+     "format": "date"
+    },
+    "active": {
+     "type": "boolean"
+    }
+   },
+   "required": [
+    "active",
+    "amount",
+    "chargeUnit",
+    "feeType",
+    "name",
+    "validFrom",
+    "validTo"
+   ]
+  },
+  "BillingServiceFeeResponse": {
+   "properties": {
+    "id": {
+     "type": "integer",
+     "format": "int64"
+    },
+    "golfCourseId": {
+     "type": "integer",
+     "format": "int64"
+    },
+    "feeType": {
+     "type": "string",
+     "enum": [
+      "CADDIE_FEE",
+      "CART_FEE",
+      "RENTAL",
+      "LOCKER",
+      "ETC"
+     ]
+    },
+    "name": {
+     "type": "string"
+    },
+    "chargeUnit": {
+     "type": "string",
+     "enum": [
+      "TEAM",
+      "PLAYER"
+     ]
+    },
+    "holeBasis": {
+     "type": "integer",
+     "format": "int32"
+    },
+    "amount": {
+     "type": "number"
+    },
+    "validFrom": {
+     "type": "string",
+     "format": "date"
+    },
+    "validTo": {
+     "type": "string",
+     "format": "date"
+    },
+    "active": {
+     "type": "boolean"
+    },
+    "createdAt": {
+     "type": "string",
+     "format": "date-time"
+    },
+    "updatedAt": {
+     "type": "string",
+     "format": "date-time"
+    }
+   }
+  },
+  "RoundScoreEntry": {
+   "properties": {
+    "roundPlayerId": {
+     "type": "integer",
+     "format": "int64"
+    },
+    "strokes": {
+     "type": "integer",
+     "format": "int32",
+     "maximum": 20,
+     "minimum": 1
+    },
+    "putts": {
+     "type": "integer",
+     "format": "int32",
+     "maximum": 10,
+     "minimum": 0
+    },
+    "penalties": {
+     "type": "integer",
+     "format": "int32",
+     "maximum": 10,
+     "minimum": 0
+    },
+    "fairwayHit": {
+     "type": "boolean"
+    }
+   },
+   "required": [
+    "roundPlayerId",
+    "strokes"
+   ]
+  },
+  "RoundScoreSaveRequest": {
+   "properties": {
+    "roundCourseId": {
+     "type": "integer",
+     "format": "int64"
+    },
+    "holeId": {
+     "type": "integer",
+     "format": "int64"
+    },
+    "entries": {
+     "type": "array",
+     "items": {
+      "$ref": "#/components/schemas/RoundScoreEntry"
+     },
+     "maxItems": 8,
+     "minItems": 0
+    }
+   },
+   "required": [
+    "entries",
+    "holeId"
+   ]
+  },
+  "RoundHoleResponse": {
+   "properties": {
+    "holeId": {
+     "type": "integer",
+     "format": "int64"
+    },
+    "holeNo": {
+     "type": "integer",
+     "format": "int32"
+    },
+    "par": {
+     "type": "integer",
+     "format": "int32"
+    },
+    "handicap": {
+     "type": "integer",
+     "format": "int32"
+    }
+   }
+  },
+  "RoundPlayerScorecard": {
+   "properties": {
+    "roundPlayerId": {
+     "type": "integer",
+     "format": "int64"
+    },
+    "playerOrder": {
+     "type": "integer",
+     "format": "int32"
+    },
+    "name": {
+     "type": "string"
+    },
+    "holesPlayed": {
+     "type": "integer",
+     "format": "int32"
+    },
+    "totalStrokes": {
+     "type": "integer",
+     "format": "int32"
+    },
+    "totalPutts": {
+     "type": "integer",
+     "format": "int32"
+    },
+    "parPlayed": {
+     "type": "integer",
+     "format": "int32"
+    },
+    "scoreToPar": {
+     "type": "integer",
+     "format": "int32"
+    },
+    "scores": {
+     "type": "array",
+     "items": {
+      "$ref": "#/components/schemas/RoundScoreResponse"
+     }
+    }
+   }
+  },
+  "RoundScoreResponse": {
+   "properties": {
+    "scoreId": {
+     "type": "integer",
+     "format": "int64"
+    },
+    "roundCourseId": {
+     "type": "integer",
+     "format": "int64"
+    },
+    "holeId": {
+     "type": "integer",
+     "format": "int64"
+    },
+    "strokes": {
+     "type": "integer",
+     "format": "int32"
+    },
+    "putts": {
+     "type": "integer",
+     "format": "int32"
+    },
+    "penalties": {
+     "type": "integer",
+     "format": "int32"
+    },
+    "fairwayHit": {
+     "type": "boolean"
+    }
+   }
+  },
+  "RoundScorecard": {
+   "properties": {
+    "roundId": {
+     "type": "integer",
+     "format": "int64"
+    },
+    "roundNo": {
+     "type": "string"
+    },
+    "status": {
+     "type": "string",
+     "enum": [
+      "CHECKED_IN",
+      "PLAYING",
+      "FINISHED",
+      "CANCELLED"
+     ]
+    },
+    "segments": {
+     "type": "array",
+     "items": {
+      "$ref": "#/components/schemas/RoundScorecardSegment"
+     }
+    },
+    "players": {
+     "type": "array",
+     "items": {
+      "$ref": "#/components/schemas/RoundPlayerScorecard"
+     }
+    }
+   }
+  },
+  "RoundScorecardSegment": {
+   "properties": {
+    "roundCourseId": {
+     "type": "integer",
+     "format": "int64"
+    },
+    "seqNo": {
+     "type": "integer",
+     "format": "int32"
+    },
+    "courseId": {
+     "type": "integer",
+     "format": "int64"
+    },
+    "courseName": {
+     "type": "string"
+    },
+    "par": {
+     "type": "integer",
+     "format": "int32"
+    },
+    "holes": {
+     "type": "array",
+     "items": {
+      "$ref": "#/components/schemas/RoundHoleResponse"
+     }
+    }
+   }
+  },
+  "RoundPlayerUpdateRequest": {
+   "properties": {
+    "name": {
+     "type": "string",
+     "maxLength": 100,
+     "minLength": 0
+    },
+    "phone": {
+     "type": "string",
+     "maxLength": 30,
+     "minLength": 0
+    },
+    "handicap": {
+     "type": "integer",
+     "format": "int32",
+     "maximum": 54,
+     "minimum": 0
+    },
+    "lockerNo": {
+     "type": "string",
+     "maxLength": 10,
+     "minLength": 0
+    }
+   },
+   "required": [
+    "name"
+   ]
+  },
+  "RoundPlayerResponse": {
+   "properties": {
+    "id": {
+     "type": "integer",
+     "format": "int64"
+    },
+    "playerOrder": {
+     "type": "integer",
+     "format": "int32"
+    },
+    "memberId": {
+     "type": "integer",
+     "format": "int64"
+    },
+    "name": {
+     "type": "string"
+    },
+    "phone": {
+     "type": "string"
+    },
+    "handicap": {
+     "type": "integer",
+     "format": "int32"
+    },
+    "lockerNo": {
+     "type": "string"
+    },
+    "checkedInAt": {
+     "type": "string",
+     "format": "date-time"
+    },
+    "checkedOutAt": {
+     "type": "string",
+     "format": "date-time"
+    },
+    "holesPlayed": {
+     "type": "integer",
+     "format": "int32"
+    },
+    "totalStrokes": {
+     "type": "integer",
+     "format": "int32"
+    },
+    "totalPutts": {
+     "type": "integer",
+     "format": "int32"
+    },
+    "parPlayed": {
+     "type": "integer",
+     "format": "int32"
+    },
+    "scoreToPar": {
+     "type": "integer",
+     "format": "int32"
+    }
+   }
+  },
+  "SystemRoleUpdateRequest": {
+   "properties": {
+    "name": {
+     "type": "string",
+     "maxLength": 100,
+     "minLength": 0
+    },
+    "description": {
+     "type": "string",
+     "maxLength": 500,
+     "minLength": 0
+    },
+    "active": {
+     "type": "boolean"
+    }
+   },
+   "required": [
+    "active",
+    "name"
+   ]
+  },
+  "SystemRoleResponse": {
+   "properties": {
+    "id": {
+     "type": "integer",
+     "format": "int64"
+    },
+    "code": {
+     "type": "string"
+    },
+    "name": {
+     "type": "string"
+    },
+    "description": {
+     "type": "string"
+    },
+    "active": {
+     "type": "boolean"
+    },
+    "permissionCodes": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     }
+    }
+   }
+  },
+  "SystemPermissionCodesRequest": {
+   "properties": {
+    "permissionCodes": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     },
+     "uniqueItems": true
+    }
+   },
+   "required": [
+    "permissionCodes"
+   ]
+  },
+  "RentalEquipmentUpdateRequest": {
+   "properties": {
+    "name": {
+     "type": "string",
+     "maxLength": 150,
+     "minLength": 0
+    },
+    "category": {
+     "type": "string",
+     "enum": [
+      "CLUB",
+      "SHOES",
+      "WEAR",
+      "BAG",
+      "UMBRELLA",
+      "GPS",
+      "OTHER"
+     ]
+    },
+    "brand": {
+     "type": "string",
+     "maxLength": 100,
+     "minLength": 0
+    },
+    "modelName": {
+     "type": "string",
+     "maxLength": 100,
+     "minLength": 0
+    },
+    "sizeLabel": {
+     "type": "string",
+     "maxLength": 30,
+     "minLength": 0
+    },
+    "description": {
+     "type": "string",
+     "maxLength": 1000,
+     "minLength": 0
+    },
+    "dailyRentalFee": {
+     "type": "number"
+    },
+    "depositAmount": {
+     "type": "number"
+    },
+    "rentable": {
+     "type": "boolean"
+    }
+   },
+   "required": [
+    "category",
+    "dailyRentalFee",
+    "depositAmount",
+    "name",
+    "rentable"
+   ]
+  },
+  "RentalEquipmentResponse": {
+   "properties": {
+    "id": {
+     "type": "integer",
+     "format": "int64"
+    },
+    "code": {
+     "type": "string"
+    },
+    "name": {
+     "type": "string"
+    },
+    "category": {
+     "type": "string",
+     "enum": [
+      "CLUB",
+      "SHOES",
+      "WEAR",
+      "BAG",
+      "UMBRELLA",
+      "GPS",
+      "OTHER"
+     ]
+    },
+    "brand": {
+     "type": "string"
+    },
+    "modelName": {
+     "type": "string"
+    },
+    "sizeLabel": {
+     "type": "string"
+    },
+    "description": {
+     "type": "string"
+    },
+    "dailyRentalFee": {
+     "type": "number"
+    },
+    "depositAmount": {
+     "type": "number"
+    },
+    "rentable": {
+     "type": "boolean"
+    },
+    "active": {
+     "type": "boolean"
+    }
+   }
+  },
+  "InventoryPoLineRequest": {
+   "properties": {
+    "inventoryItemId": {
+     "type": "integer",
+     "format": "int64"
+    },
+    "orderedQuantity": {
+     "type": "number"
+    },
+    "unitCost": {
+     "type": "number"
+    }
+   },
+   "required": [
+    "inventoryItemId",
+    "orderedQuantity",
+    "unitCost"
+   ]
+  },
+  "InventoryPoRequest": {
+   "properties": {
+    "vendorName": {
+     "type": "string",
+     "maxLength": 150,
+     "minLength": 0
+    },
+    "expectedAt": {
+     "type": "string",
+     "format": "date"
+    },
+    "memo": {
+     "type": "string",
+     "maxLength": 500,
+     "minLength": 0
+    },
+    "items": {
+     "type": "array",
+     "items": {
+      "$ref": "#/components/schemas/InventoryPoLineRequest"
+     },
+     "maxItems": 200,
+     "minItems": 0
+    }
+   },
+   "required": [
+    "items",
+    "vendorName"
+   ]
+  },
+  "InventoryPoItemResponse": {
+   "properties": {
+    "id": {
+     "type": "integer",
+     "format": "int64"
+    },
+    "inventoryItemId": {
+     "type": "integer",
+     "format": "int64"
+    },
+    "itemCode": {
+     "type": "string"
+    },
+    "itemName": {
+     "type": "string"
+    },
+    "unitName": {
+     "type": "string"
+    },
+    "orderedQuantity": {
+     "type": "number"
+    },
+    "receivedQuantity": {
+     "type": "number"
+    },
+    "remainingQuantity": {
+     "type": "number"
+    },
+    "unitCost": {
+     "type": "number"
+    },
+    "amount": {
+     "type": "number"
+    }
+   }
+  },
+  "InventoryPoResponse": {
+   "properties": {
+    "id": {
+     "type": "integer",
+     "format": "int64"
+    },
+    "poNo": {
+     "type": "string"
+    },
+    "vendorName": {
+     "type": "string"
+    },
+    "orderedAt": {
+     "type": "string",
+     "format": "date"
+    },
+    "expectedAt": {
+     "type": "string",
+     "format": "date"
+    },
+    "status": {
+     "type": "string",
+     "enum": [
+      "DRAFT",
+      "ORDERED",
+      "PARTIAL",
+      "RECEIVED",
+      "CANCELLED"
+     ]
+    },
+    "totalAmount": {
+     "type": "number"
+    },
+    "createdBy": {
+     "type": "integer",
+     "format": "int64"
+    },
+    "memo": {
+     "type": "string"
+    },
+    "items": {
+     "type": "array",
+     "items": {
+      "$ref": "#/components/schemas/InventoryPoItemResponse"
+     }
+    }
+   }
+  },
+  "CrmPromotionRequest": {
+   "properties": {
+    "code": {
+     "type": "string",
+     "maxLength": 40,
+     "minLength": 0
+    },
+    "name": {
+     "type": "string",
+     "maxLength": 150,
+     "minLength": 0
+    },
+    "discountType": {
+     "type": "string",
+     "enum": [
+      "AMOUNT",
+      "PERCENT"
+     ]
+    },
+    "discountValue": {
+     "type": "number"
+    },
+    "startsAt": {
+     "type": "string",
+     "format": "date-time"
+    },
+    "endsAt": {
+     "type": "string",
+     "format": "date-time"
+    }
+   },
+   "required": [
+    "code",
+    "discountType",
+    "discountValue",
+    "endsAt",
+    "name",
+    "startsAt"
+   ]
+  },
+  "CrmPromotionResponse": {
+   "properties": {
+    "id": {
+     "type": "integer",
+     "format": "int64"
+    },
+    "code": {
+     "type": "string"
+    },
+    "name": {
+     "type": "string"
+    },
+    "discountType": {
+     "type": "string",
+     "enum": [
+      "AMOUNT",
+      "PERCENT"
+     ]
+    },
+    "discountValue": {
+     "type": "number"
+    },
+    "startsAt": {
+     "type": "string",
+     "format": "date-time"
+    },
+    "endsAt": {
+     "type": "string",
+     "format": "date-time"
+    },
+    "active": {
+     "type": "boolean"
+    },
+    "current": {
+     "type": "boolean"
+    }
+   }
+  },
+  "HrPayrollUpdateRequest": {
+   "properties": {
+    "baseAmount": {
+     "type": "number",
+     "maximum": 999999999999.99
+    },
+    "overtimeAmount": {
+     "type": "number",
+     "maximum": 999999999999.99
+    },
+    "deductionAmount": {
+     "type": "number",
+     "maximum": 999999999999.99
+    },
+    "memo": {
+     "type": "string",
+     "maxLength": 500,
+     "minLength": 0
+    }
+   },
+   "required": [
+    "baseAmount"
+   ]
+  },
+  "HrPayrollResponse": {
+   "properties": {
+    "id": {
+     "type": "integer",
+     "format": "int64"
+    },
+    "staffId": {
+     "type": "integer",
+     "format": "int64"
+    },
+    "staffNo": {
+     "type": "string"
+    },
+    "staffName": {
+     "type": "string"
+    },
+    "payPeriod": {
+     "type": "string",
+     "format": "date"
+    },
+    "baseAmount": {
+     "type": "number"
+    },
+    "overtimeAmount": {
+     "type": "number"
+    },
+    "deductionAmount": {
+     "type": "number"
+    },
+    "netAmount": {
+     "type": "number"
+    },
+    "status": {
+     "type": "string",
+     "enum": [
+      "DRAFT",
+      "APPROVED",
+      "PAID"
+     ]
+    },
+    "paidAt": {
+     "type": "string",
+     "format": "date-time"
+    },
+    "memo": {
+     "type": "string"
+    }
+   }
+  },
+  "AccountingExpenseRequest": {
+   "properties": {
+    "golfCourseId": {
+     "type": "integer",
+     "format": "int64"
+    },
+    "accountId": {
+     "type": "integer",
+     "format": "int64"
+    },
+    "expenseDate": {
+     "type": "string",
+     "format": "date"
+    },
+    "category": {
+     "type": "string",
+     "maxLength": 60,
+     "minLength": 0
+    },
+    "vendorName": {
+     "type": "string",
+     "maxLength": 150,
+     "minLength": 0
+    },
+    "description": {
+     "type": "string",
+     "maxLength": 500,
+     "minLength": 0
+    },
+    "amount": {
+     "type": "number",
+     "maximum": 999999999999.99
+    },
+    "paymentMethod": {
+     "type": "string",
+     "maxLength": 20,
+     "minLength": 0
+    }
+   },
+   "required": [
+    "amount",
+    "category",
+    "expenseDate",
+    "golfCourseId"
+   ]
+  },
+  "AccountingExpenseResponse": {
+   "properties": {
+    "id": {
+     "type": "integer",
+     "format": "int64"
+    },
+    "golfCourseId": {
+     "type": "integer",
+     "format": "int64"
+    },
+    "accountId": {
+     "type": "integer",
+     "format": "int64"
+    },
+    "expenseDate": {
+     "type": "string",
+     "format": "date"
+    },
+    "category": {
+     "type": "string"
+    },
+    "vendorName": {
+     "type": "string"
+    },
+    "description": {
+     "type": "string"
+    },
+    "amount": {
+     "type": "number"
+    },
+    "paymentMethod": {
+     "type": "string"
+    },
+    "status": {
+     "type": "string",
+     "enum": [
+      "PENDING",
+      "APPROVED",
+      "REJECTED",
+      "PAID"
+     ]
+    },
+    "createdBy": {
+     "type": "integer",
+     "format": "int64"
+    },
+    "approvedBy": {
+     "type": "integer",
+     "format": "int64"
+    },
+    "createdAt": {
+     "type": "string",
+     "format": "date-time"
+    }
+   }
+  },
+  "MemberRequest": {
+   "properties": {
+    "memberNo": {
+     "type": "string",
+     "maxLength": 30,
+     "minLength": 0
+    },
+    "name": {
+     "type": "string",
+     "maxLength": 100,
+     "minLength": 0
+    },
+    "phone": {
+     "type": "string",
+     "maxLength": 30,
+     "minLength": 0
+    },
+    "email": {
+     "type": "string",
+     "format": "email",
+     "maxLength": 255,
+     "minLength": 0
+    },
+    "birthDate": {
+     "type": "string",
+     "format": "date"
+    },
+    "gender": {
+     "type": "string",
+     "maxLength": 20,
+     "minLength": 0
+    },
+    "address": {
+     "type": "string",
+     "maxLength": 500,
+     "minLength": 0
+    },
+    "grade": {
+     "type": "string",
+     "maxLength": 30,
+     "minLength": 0
+    },
+    "marketingConsent": {
+     "type": "boolean"
+    }
+   },
+   "required": [
+    "name"
+   ]
+  },
+  "MemberResponse": {
+   "properties": {
+    "id": {
+     "type": "integer",
+     "format": "int64"
+    },
+    "memberNo": {
+     "type": "string"
+    },
+    "loginId": {
+     "type": "string"
+    },
+    "online": {
+     "type": "boolean"
+    },
+    "name": {
+     "type": "string"
+    },
+    "phone": {
+     "type": "string"
+    },
+    "email": {
+     "type": "string"
+    },
+    "status": {
+     "type": "string",
+     "enum": [
+      "ACTIVE",
+      "SUSPENDED",
+      "WITHDRAWN"
+     ]
+    },
+    "grade": {
+     "type": "string"
+    },
+    "birthDate": {
+     "type": "string",
+     "format": "date"
+    },
+    "gender": {
+     "type": "string"
+    },
+    "address": {
+     "type": "string"
+    },
+    "marketingConsent": {
+     "type": "boolean"
+    },
+    "createdAt": {
+     "type": "string",
+     "format": "date-time"
+    },
+    "updatedAt": {
+     "type": "string",
+     "format": "date-time"
+    }
+   }
+  },
+  "LodgingRoomUpdateRequest": {
+   "properties": {
+    "roomTypeId": {
+     "type": "integer",
+     "format": "int64"
+    },
+    "roomCode": {
+     "type": "string",
+     "maxLength": 40,
+     "minLength": 0
+    },
+    "roomName": {
+     "type": "string",
+     "maxLength": 100,
+     "minLength": 0
+    }
+   },
+   "required": [
+    "roomCode",
+    "roomTypeId"
+   ]
+  },
+  "LodgingRoomDetailResponse": {
+   "properties": {
+    "room": {
+     "$ref": "#/components/schemas/LodgingRoomResponse"
+    },
+    "checkedInBookingNo": {
+     "type": "string"
+    },
+    "upcomingBookingCount": {
+     "type": "integer",
+     "format": "int64"
+    }
+   }
+  },
+  "LodgingRoomResponse": {
+   "properties": {
+    "id": {
+     "type": "integer",
+     "format": "int64"
+    },
+    "golfCourseId": {
+     "type": "integer",
+     "format": "int64"
+    },
+    "roomTypeId": {
+     "type": "integer",
+     "format": "int64"
+    },
+    "roomTypeCode": {
+     "type": "string"
+    },
+    "roomTypeName": {
+     "type": "string"
+    },
+    "roomTypeActive": {
+     "type": "boolean"
+    },
+    "capacity": {
+     "type": "integer",
+     "format": "int32"
+    },
+    "roomCode": {
+     "type": "string"
+    },
+    "roomName": {
+     "type": "string"
+    },
+    "status": {
+     "type": "string",
+     "enum": [
+      "AVAILABLE",
+      "CLEANING",
+      "MAINTENANCE",
+      "CLOSED"
+     ]
+    },
+    "createdAt": {
+     "type": "string",
+     "format": "date-time"
+    },
+    "updatedAt": {
+     "type": "string",
+     "format": "date-time"
+    },
+    "createdBy": {
+     "type": "integer",
+     "format": "int64"
+    },
+    "updatedBy": {
+     "type": "integer",
+     "format": "int64"
+    }
+   }
+  },
+  "LodgingRoomTypeUpdateRequest": {
+   "properties": {
+    "roomTypeName": {
+     "type": "string",
+     "maxLength": 100,
+     "minLength": 0
+    },
+    "capacity": {
+     "type": "integer",
+     "format": "int32",
+     "maximum": 100,
+     "minimum": 1
+    },
+    "dayUseHours": {
+     "type": "integer",
+     "format": "int32",
+     "maximum": 24,
+     "minimum": 1
+    },
+    "dayUseBaseFee": {
+     "type": "number"
+    },
+    "overnightBaseFee": {
+     "type": "number"
+    }
+   },
+   "required": [
+    "capacity",
+    "dayUseBaseFee",
+    "dayUseHours",
+    "overnightBaseFee",
+    "roomTypeName"
+   ]
+  },
+  "LodgingRoomTypeDetailResponse": {
+   "properties": {
+    "roomType": {
+     "$ref": "#/components/schemas/LodgingRoomTypeResponse"
+    },
+    "roomCountByStatus": {
+     "type": "object",
+     "additionalProperties": {
+      "type": "integer",
+      "format": "int64"
+     }
+    }
+   }
+  },
+  "LodgingRoomTypeResponse": {
+   "properties": {
+    "id": {
+     "type": "integer",
+     "format": "int64"
+    },
+    "golfCourseId": {
+     "type": "integer",
+     "format": "int64"
+    },
+    "roomTypeCode": {
+     "type": "string"
+    },
+    "roomTypeName": {
+     "type": "string"
+    },
+    "capacity": {
+     "type": "integer",
+     "format": "int32"
+    },
+    "dayUseHours": {
+     "type": "integer",
+     "format": "int32"
+    },
+    "dayUseBaseFee": {
+     "type": "number"
+    },
+    "overnightBaseFee": {
+     "type": "number"
+    },
+    "active": {
+     "type": "boolean"
+    },
+    "roomCount": {
+     "type": "integer",
+     "format": "int64"
+    },
+    "createdAt": {
+     "type": "string",
+     "format": "date-time"
+    },
+    "updatedAt": {
+     "type": "string",
+     "format": "date-time"
+    },
+    "createdBy": {
+     "type": "integer",
+     "format": "int64"
+    },
+    "updatedBy": {
+     "type": "integer",
+     "format": "int64"
+    }
+   }
+  },
+  "LodgingBookingUpdateRequest": {
+   "properties": {
+    "date": {
+     "type": "string",
+     "format": "date"
+    },
+    "checkInTime": {
+     "type": "string"
+    },
+    "dayUseHours": {
+     "type": "integer",
+     "format": "int32",
+     "maximum": 24,
+     "minimum": 1
+    },
+    "guestName": {
+     "type": "string",
+     "maxLength": 100,
+     "minLength": 0
+    },
+    "guestPhone": {
+     "type": "string",
+     "maxLength": 30,
+     "minLength": 0
+    },
+    "guestCount": {
+     "type": "integer",
+     "format": "int32",
+     "minimum": 1
+    },
+    "discountAmount": {
+     "type": "number"
+    },
+    "specialRequest": {
+     "type": "string",
+     "maxLength": 1000,
+     "minLength": 0
+    }
+   },
+   "required": [
+    "date"
+   ]
+  },
+  "LodgingBookingResponse": {
+   "properties": {
+    "id": {
+     "type": "integer",
+     "format": "int64"
+    },
+    "bookingNo": {
+     "type": "string"
+    },
+    "golfCourseId": {
+     "type": "integer",
+     "format": "int64"
+    },
+    "roomTypeId": {
+     "type": "integer",
+     "format": "int64"
+    },
+    "roomTypeCode": {
+     "type": "string"
+    },
+    "roomTypeName": {
+     "type": "string"
+    },
+    "lodgingRoomId": {
+     "type": "integer",
+     "format": "int64"
+    },
+    "roomCode": {
+     "type": "string"
+    },
+    "roomName": {
+     "type": "string"
+    },
+    "memberId": {
+     "type": "integer",
+     "format": "int64"
+    },
+    "guestName": {
+     "type": "string"
+    },
+    "guestPhone": {
+     "type": "string"
+    },
+    "bookingType": {
+     "type": "string",
+     "enum": [
+      "DAY_USE",
+      "OVERNIGHT"
+     ]
+    },
+    "scheduledCheckInAt": {
+     "type": "string",
+     "format": "date-time"
+    },
+    "scheduledCheckOutAt": {
+     "type": "string",
+     "format": "date-time"
+    },
+    "actualCheckInAt": {
+     "type": "string",
+     "format": "date-time"
+    },
+    "actualCheckOutAt": {
+     "type": "string",
+     "format": "date-time"
+    },
+    "stayNights": {
+     "type": "integer",
+     "format": "int32"
+    },
+    "dayUseHours": {
+     "type": "integer",
+     "format": "int32"
+    },
+    "rateAmount": {
+     "type": "number"
+    },
+    "baseAmount": {
+     "type": "number"
+    },
+    "discountAmount": {
+     "type": "number"
+    },
+    "totalAmount": {
+     "type": "number"
+    },
+    "status": {
+     "type": "string",
+     "enum": [
+      "PENDING",
+      "CONFIRMED",
+      "CHECKED_IN",
+      "CHECKED_OUT",
+      "CANCELLED",
+      "NO_SHOW"
+     ]
+    },
+    "paymentStatus": {
+     "type": "string",
+     "enum": [
+      "UNPAID",
+      "PARTIAL",
+      "PAID",
+      "REFUNDED"
+     ]
+    },
+    "specialRequest": {
+     "type": "string"
+    },
+    "cancelledAt": {
+     "type": "string",
+     "format": "date-time"
+    },
+    "cancelReason": {
+     "type": "string"
+    },
+    "createdBy": {
+     "type": "integer",
+     "format": "int64"
+    },
+    "createdAt": {
+     "type": "string",
+     "format": "date-time"
+    },
+    "updatedAt": {
+     "type": "string",
+     "format": "date-time"
+    }
+   }
+  },
+  "AccountingJournalEntryRequest": {
+   "properties": {
+    "golfCourseId": {
+     "type": "integer",
+     "format": "int64"
+    },
+    "businessDate": {
+     "type": "string",
+     "format": "date"
+    },
+    "description": {
+     "type": "string",
+     "maxLength": 500,
+     "minLength": 0
+    },
+    "sourceType": {
+     "type": "string",
+     "maxLength": 30,
+     "minLength": 0
+    },
+    "sourceId": {
+     "type": "integer",
+     "format": "int64"
+    },
+    "lines": {
+     "type": "array",
+     "items": {
+      "$ref": "#/components/schemas/AccountingJournalLineRequest"
+     },
+     "maxItems": 200,
+     "minItems": 0
+    }
+   },
+   "required": [
+    "businessDate",
+    "golfCourseId",
+    "lines"
+   ]
+  },
+  "AccountingJournalLineRequest": {
+   "properties": {
+    "accountId": {
+     "type": "integer",
+     "format": "int64"
+    },
+    "debitAmount": {
+     "type": "number",
+     "maximum": 999999999999.99
+    },
+    "creditAmount": {
+     "type": "number",
+     "maximum": 999999999999.99
+    },
+    "memo": {
+     "type": "string",
+     "maxLength": 300,
+     "minLength": 0
+    }
+   },
+   "required": [
+    "accountId"
+   ]
+  },
+  "AccountingJournalEntryResponse": {
+   "properties": {
+    "id": {
+     "type": "integer",
+     "format": "int64"
+    },
+    "golfCourseId": {
+     "type": "integer",
+     "format": "int64"
+    },
+    "entryNo": {
+     "type": "string"
+    },
+    "businessDate": {
+     "type": "string",
+     "format": "date"
+    },
+    "description": {
+     "type": "string"
+    },
+    "sourceType": {
+     "type": "string"
+    },
+    "sourceId": {
+     "type": "integer",
+     "format": "int64"
+    },
+    "status": {
+     "type": "string",
+     "enum": [
+      "DRAFT",
+      "POSTED",
+      "VOID"
+     ]
+    },
+    "totalDebit": {
+     "type": "number"
+    },
+    "totalCredit": {
+     "type": "number"
+    },
+    "balanced": {
+     "type": "boolean"
+    },
+    "createdBy": {
+     "type": "integer",
+     "format": "int64"
+    },
+    "postedAt": {
+     "type": "string",
+     "format": "date-time"
+    },
+    "createdAt": {
+     "type": "string",
+     "format": "date-time"
+    },
+    "lines": {
+     "type": "array",
+     "items": {
+      "$ref": "#/components/schemas/AccountingJournalLineResponse"
+     }
+    }
+   }
+  },
+  "AccountingJournalLineResponse": {
+   "properties": {
+    "id": {
+     "type": "integer",
+     "format": "int64"
+    },
+    "accountId": {
+     "type": "integer",
+     "format": "int64"
+    },
+    "accountCode": {
+     "type": "string"
+    },
+    "accountName": {
+     "type": "string"
+    },
+    "debitAmount": {
+     "type": "number"
+    },
+    "creditAmount": {
+     "type": "number"
+    },
+    "memo": {
+     "type": "string"
+    }
+   }
+  },
+  "InventoryItemRequest": {
+   "properties": {
+    "itemCode": {
+     "type": "string",
+     "maxLength": 40,
+     "minLength": 0
+    },
+    "itemName": {
+     "type": "string",
+     "maxLength": 150,
+     "minLength": 0
+    },
+    "unitName": {
+     "type": "string",
+     "maxLength": 30,
+     "minLength": 0
+    },
+    "reorderLevel": {
+     "type": "number"
+    }
+   },
+   "required": [
+    "itemCode",
+    "itemName"
+   ]
+  },
+  "InventoryItemResponse": {
+   "properties": {
+    "id": {
+     "type": "integer",
+     "format": "int64"
+    },
+    "itemCode": {
+     "type": "string"
+    },
+    "itemName": {
+     "type": "string"
+    },
+    "unitName": {
+     "type": "string"
+    },
+    "reorderLevel": {
+     "type": "number"
+    },
+    "active": {
+     "type": "boolean"
+    },
+    "currentStock": {
+     "type": "number"
+    },
+    "belowReorder": {
+     "type": "boolean"
+    }
+   }
+  },
+  "CourseHoleUpdateRequest": {
+   "properties": {
+    "par": {
+     "type": "integer",
+     "format": "int32",
+     "maximum": 6,
+     "minimum": 3
+    },
+    "handicap": {
+     "type": "integer",
+     "format": "int32",
+     "maximum": 18,
+     "minimum": 1
+    },
+    "distanceBack": {
+     "type": "integer",
+     "format": "int32"
+    },
+    "distanceRegular": {
+     "type": "integer",
+     "format": "int32"
+    },
+    "distanceFront": {
+     "type": "integer",
+     "format": "int32"
+    },
+    "memo": {
+     "type": "string",
+     "maxLength": 500,
+     "minLength": 0
+    }
+   },
+   "required": [
+    "par"
+   ]
+  },
+  "CourseHoleResponse": {
+   "properties": {
+    "id": {
+     "type": "integer",
+     "format": "int64"
+    },
+    "courseId": {
+     "type": "integer",
+     "format": "int64"
+    },
+    "holeNo": {
+     "type": "integer",
+     "format": "int32"
+    },
+    "par": {
+     "type": "integer",
+     "format": "int32"
+    },
+    "handicap": {
+     "type": "integer",
+     "format": "int32"
+    },
+    "distanceBack": {
+     "type": "integer",
+     "format": "int32"
+    },
+    "distanceRegular": {
+     "type": "integer",
+     "format": "int32"
+    },
+    "distanceFront": {
+     "type": "integer",
+     "format": "int32"
+    },
+    "memo": {
+     "type": "string"
+    },
+    "updatedAt": {
+     "type": "string",
+     "format": "date-time"
+    }
+   }
+  },
+  "CourseGolfCourseRequest": {
+   "properties": {
+    "courseCode": {
+     "type": "string",
+     "maxLength": 30,
+     "minLength": 0
+    },
+    "courseName": {
+     "type": "string",
+     "maxLength": 200,
+     "minLength": 0
+    },
+    "address": {
+     "type": "string",
+     "maxLength": 500,
+     "minLength": 0
+    },
+    "phone": {
+     "type": "string",
+     "maxLength": 30,
+     "minLength": 0
+    },
+    "holeCount": {
+     "type": "integer",
+     "format": "int32",
+     "maximum": 72,
+     "minimum": 1
+    }
+   },
+   "required": [
+    "courseCode",
+    "courseName"
+   ]
+  },
+  "CourseGolfCourseResponse": {
+   "properties": {
+    "id": {
+     "type": "integer",
+     "format": "int64"
+    },
+    "courseCode": {
+     "type": "string"
+    },
+    "courseName": {
+     "type": "string"
+    },
+    "address": {
+     "type": "string"
+    },
+    "phone": {
+     "type": "string"
+    },
+    "holeCount": {
+     "type": "integer",
+     "format": "int32"
+    },
+    "status": {
+     "type": "string",
+     "enum": [
+      "OPEN",
+      "CLOSED"
+     ]
+    },
+    "active": {
+     "type": "boolean"
+    },
+    "operating": {
+     "type": "boolean"
+    },
+    "createdAt": {
+     "type": "string",
+     "format": "date-time"
+    },
+    "updatedAt": {
+     "type": "string",
+     "format": "date-time"
+    }
+   }
+  },
+  "FeeGreenFeePolicyRequest": {
+   "properties": {
+    "golfCourseId": {
+     "type": "integer",
+     "format": "int64"
+    },
+    "policyName": {
+     "type": "string",
+     "maxLength": 150,
+     "minLength": 0
+    },
+    "validFrom": {
+     "type": "string",
+     "format": "date"
+    },
+    "validTo": {
+     "type": "string",
+     "format": "date"
+    },
+    "dayType": {
+     "type": "string",
+     "pattern": "WEEKDAY|WEEKEND|HOLIDAY"
+    },
+    "dayOfWeek": {
+     "type": "integer",
+     "format": "int32",
+     "maximum": 7,
+     "minimum": 1
+    },
+    "timeFrom": {
+     "type": "string"
+    },
+    "timeTo": {
+     "type": "string"
+    },
+    "baseFee": {
+     "type": "number",
+     "minimum": 0
+    },
+    "discountAmount": {
+     "type": "number",
+     "minimum": 0
+    },
+    "active": {
+     "type": "boolean"
+    }
+   },
+   "required": [
+    "baseFee",
+    "policyName"
+   ]
+  },
+  "FeeGreenFeePolicyResponse": {
+   "properties": {
+    "id": {
+     "type": "integer",
+     "format": "int64"
+    },
+    "golfCourseId": {
+     "type": "integer",
+     "format": "int64"
+    },
+    "policyName": {
+     "type": "string"
+    },
+    "validFrom": {
+     "type": "string",
+     "format": "date"
+    },
+    "validTo": {
+     "type": "string",
+     "format": "date"
+    },
+    "dayType": {
+     "type": "string"
+    },
+    "dayOfWeek": {
+     "type": "integer",
+     "format": "int32"
+    },
+    "timeFrom": {
+     "type": "string"
+    },
+    "timeTo": {
+     "type": "string"
+    },
+    "baseFee": {
+     "type": "number"
+    },
+    "discountAmount": {
+     "type": "number"
+    },
+    "netFee": {
+     "type": "number"
+    },
+    "active": {
+     "type": "boolean"
+    },
+    "createdAt": {
+     "type": "string",
+     "format": "date-time"
+    }
+   }
+  },
+  "FacilityUnitUpdateRequest": {
+   "properties": {
+    "facilityRoomTypeId": {
+     "type": "integer",
+     "format": "int64"
+    },
+    "unitCode": {
+     "type": "string",
+     "maxLength": 40,
+     "minLength": 0
+    },
+    "unitName": {
+     "type": "string",
+     "maxLength": 150,
+     "minLength": 0
+    },
+    "capacity": {
+     "type": "integer",
+     "format": "int32"
+    }
+   },
+   "required": [
+    "facilityRoomTypeId",
+    "unitCode",
+    "unitName"
+   ]
+  },
+  "FacilityUnitResponse": {
+   "properties": {
+    "id": {
+     "type": "integer",
+     "format": "int64"
+    },
+    "facilityId": {
+     "type": "integer",
+     "format": "int64"
+    },
+    "facilityCode": {
+     "type": "string"
+    },
+    "facilityName": {
+     "type": "string"
+    },
+    "facilityType": {
+     "type": "string",
+     "enum": [
+      "MEETING_ROOM",
+      "BANQUET_HALL"
+     ]
+    },
+    "golfCourseId": {
+     "type": "integer",
+     "format": "int64"
+    },
+    "facilityActive": {
+     "type": "boolean"
+    },
+    "facilityRoomTypeId": {
+     "type": "integer",
+     "format": "int64"
+    },
+    "roomTypeCode": {
+     "type": "string"
+    },
+    "roomTypeName": {
+     "type": "string"
+    },
+    "roomTypeActive": {
+     "type": "boolean"
+    },
+    "hourlyRate": {
+     "type": "number"
+    },
+    "unitCode": {
+     "type": "string"
+    },
+    "unitName": {
+     "type": "string"
+    },
+    "capacity": {
+     "type": "integer",
+     "format": "int32"
+    },
+    "status": {
+     "type": "string",
+     "enum": [
+      "AVAILABLE",
+      "MAINTENANCE",
+      "CLOSED"
+     ]
+    },
+    "createdAt": {
+     "type": "string",
+     "format": "date-time"
+    },
+    "updatedAt": {
+     "type": "string",
+     "format": "date-time"
+    },
+    "createdBy": {
+     "type": "integer",
+     "format": "int64"
+    },
+    "updatedBy": {
+     "type": "integer",
+     "format": "int64"
+    }
+   }
+  },
+  "FacilityRoomTypeUpdateRequest": {
+   "properties": {
+    "roomTypeCode": {
+     "type": "string",
+     "maxLength": 40,
+     "minLength": 0
+    },
+    "roomTypeName": {
+     "type": "string",
+     "maxLength": 100,
+     "minLength": 0
+    },
+    "defaultCapacity": {
+     "type": "integer",
+     "format": "int32"
+    },
+    "hourlyBaseRate": {
+     "type": "number"
+    }
+   },
+   "required": [
+    "defaultCapacity",
+    "hourlyBaseRate",
+    "roomTypeCode",
+    "roomTypeName"
+   ]
+  },
+  "FacilityRoomTypeResponse": {
+   "properties": {
+    "id": {
+     "type": "integer",
+     "format": "int64"
+    },
+    "facilityId": {
+     "type": "integer",
+     "format": "int64"
+    },
+    "facilityCode": {
+     "type": "string"
+    },
+    "facilityName": {
+     "type": "string"
+    },
+    "facilityType": {
+     "type": "string",
+     "enum": [
+      "MEETING_ROOM",
+      "BANQUET_HALL"
+     ]
+    },
+    "golfCourseId": {
+     "type": "integer",
+     "format": "int64"
+    },
+    "roomTypeCode": {
+     "type": "string"
+    },
+    "roomTypeName": {
+     "type": "string"
+    },
+    "defaultCapacity": {
+     "type": "integer",
+     "format": "int32"
+    },
+    "hourlyBaseRate": {
+     "type": "number"
+    },
+    "active": {
+     "type": "boolean"
+    },
+    "unitCount": {
+     "type": "integer",
+     "format": "int64"
+    },
+    "createdAt": {
+     "type": "string",
+     "format": "date-time"
+    },
+    "updatedAt": {
+     "type": "string",
+     "format": "date-time"
+    },
+    "createdBy": {
+     "type": "integer",
+     "format": "int64"
+    },
+    "updatedBy": {
+     "type": "integer",
+     "format": "int64"
+    }
+   }
+  },
+  "FacilityBookingUpdateRequest": {
+   "properties": {
+    "guestName": {
+     "type": "string",
+     "maxLength": 100,
+     "minLength": 0
+    },
+    "guestPhone": {
+     "type": "string",
+     "maxLength": 30,
+     "minLength": 0
+    },
+    "startAt": {
+     "type": "string",
+     "format": "date-time"
+    },
+    "endAt": {
+     "type": "string",
+     "format": "date-time"
+    },
+    "guestCount": {
+     "type": "integer",
+     "format": "int32"
+    },
+    "discountAmount": {
+     "type": "number"
+    },
+    "specialRequest": {
+     "type": "string",
+     "maxLength": 1000,
+     "minLength": 0
+    }
+   },
+   "required": [
+    "endAt",
+    "guestCount",
+    "startAt"
+   ]
+  },
+  "FacilityBookingResponse": {
+   "properties": {
+    "id": {
+     "type": "integer",
+     "format": "int64"
+    },
+    "bookingNo": {
+     "type": "string"
+    },
+    "golfCourseId": {
+     "type": "integer",
+     "format": "int64"
+    },
+    "facilityId": {
+     "type": "integer",
+     "format": "int64"
+    },
+    "facilityName": {
+     "type": "string"
+    },
+    "facilityType": {
+     "type": "string",
+     "enum": [
+      "MEETING_ROOM",
+      "BANQUET_HALL"
+     ]
+    },
+    "facilityRoomTypeId": {
+     "type": "integer",
+     "format": "int64"
+    },
+    "roomTypeName": {
+     "type": "string"
+    },
+    "facilityUnitId": {
+     "type": "integer",
+     "format": "int64"
+    },
+    "unitCode": {
+     "type": "string"
+    },
+    "unitName": {
+     "type": "string"
+    },
+    "memberId": {
+     "type": "integer",
+     "format": "int64"
+    },
+    "guestName": {
+     "type": "string"
+    },
+    "guestPhone": {
+     "type": "string"
+    },
+    "status": {
+     "type": "string",
+     "enum": [
+      "PENDING",
+      "CONFIRMED",
+      "CHECKED_IN",
+      "CHECKED_OUT",
+      "CANCELLED",
+      "NO_SHOW"
+     ]
+    },
+    "startAt": {
+     "type": "string",
+     "format": "date-time"
+    },
+    "endAt": {
+     "type": "string",
+     "format": "date-time"
+    },
+    "bookingHours": {
+     "type": "number"
+    },
+    "hourlyRate": {
+     "type": "number"
+    },
+    "guestCount": {
+     "type": "integer",
+     "format": "int32"
+    },
+    "checkInAt": {
+     "type": "string",
+     "format": "date-time"
+    },
+    "checkOutAt": {
+     "type": "string",
+     "format": "date-time"
+    },
+    "baseAmount": {
+     "type": "number"
+    },
+    "discountAmount": {
+     "type": "number"
+    },
+    "totalAmount": {
+     "type": "number"
+    },
+    "paymentStatus": {
+     "type": "string",
+     "enum": [
+      "UNPAID",
+      "PARTIAL",
+      "PAID",
+      "REFUNDED"
+     ]
+    },
+    "specialRequest": {
+     "type": "string"
+    },
+    "cancelledAt": {
+     "type": "string",
+     "format": "date-time"
+    },
+    "cancelReason": {
+     "type": "string"
+    },
+    "createdBy": {
+     "type": "integer",
+     "format": "int64"
+    },
+    "createdAt": {
+     "type": "string",
+     "format": "date-time"
+    },
+    "updatedAt": {
+     "type": "string",
+     "format": "date-time"
+    }
+   }
+  },
+  "FacilityUpdateRequest": {
+   "properties": {
+    "code": {
+     "type": "string",
+     "maxLength": 30,
+     "minLength": 0
+    },
+    "name": {
+     "type": "string",
+     "maxLength": 150,
+     "minLength": 0
+    },
+    "type": {
+     "type": "string",
+     "enum": [
+      "MEETING_ROOM",
+      "BANQUET_HALL"
+     ]
+    }
+   },
+   "required": [
+    "code",
+    "name",
+    "type"
+   ]
+  },
+  "FacilityResponse": {
+   "properties": {
+    "id": {
+     "type": "integer",
+     "format": "int64"
+    },
+    "golfCourseId": {
+     "type": "integer",
+     "format": "int64"
+    },
+    "code": {
+     "type": "string"
+    },
+    "name": {
+     "type": "string"
+    },
+    "type": {
+     "type": "string",
+     "enum": [
+      "MEETING_ROOM",
+      "BANQUET_HALL"
+     ]
+    },
+    "active": {
+     "type": "boolean"
+    },
+    "roomTypeCount": {
+     "type": "integer",
+     "format": "int64"
+    },
+    "unitCount": {
+     "type": "integer",
+     "format": "int64"
+    },
+    "createdAt": {
+     "type": "string",
+     "format": "date-time"
+    },
+    "updatedAt": {
+     "type": "string",
+     "format": "date-time"
+    },
+    "createdBy": {
+     "type": "integer",
+     "format": "int64"
+    },
+    "updatedBy": {
+     "type": "integer",
+     "format": "int64"
+    }
+   }
+  },
+  "EquipmentRequest": {
+   "properties": {
+    "golfCourseId": {
+     "type": "integer",
+     "format": "int64"
+    },
+    "code": {
+     "type": "string",
+     "maxLength": 40,
+     "minLength": 0
+    },
+    "name": {
+     "type": "string",
+     "maxLength": 150,
+     "minLength": 0
+    },
+    "type": {
+     "type": "string",
+     "maxLength": 40,
+     "minLength": 0
+    },
+    "serialNo": {
+     "type": "string",
+     "maxLength": 100,
+     "minLength": 0
+    },
+    "purchaseDate": {
+     "type": "string",
+     "format": "date"
+    },
+    "location": {
+     "type": "string",
+     "maxLength": 200,
+     "minLength": 0
+    },
+    "memo": {
+     "type": "string",
+     "maxLength": 500,
+     "minLength": 0
+    }
+   },
+   "required": [
+    "code",
+    "name",
+    "type"
+   ]
+  },
+  "EquipmentResponse": {
+   "properties": {
+    "id": {
+     "type": "integer",
+     "format": "int64"
+    },
+    "golfCourseId": {
+     "type": "integer",
+     "format": "int64"
+    },
+    "code": {
+     "type": "string"
+    },
+    "name": {
+     "type": "string"
+    },
+    "type": {
+     "type": "string"
+    },
+    "serialNo": {
+     "type": "string"
+    },
+    "purchaseDate": {
+     "type": "string",
+     "format": "date"
+    },
+    "status": {
+     "type": "string",
+     "enum": [
+      "AVAILABLE",
+      "IN_USE",
+      "MAINTENANCE",
+      "RETIRED"
+     ]
+    },
+    "location": {
+     "type": "string"
+    },
+    "memo": {
+     "type": "string"
+    }
+   }
+  },
+  "EquipmentMaintenanceRequest": {
+   "properties": {
+    "type": {
+     "type": "string",
+     "maxLength": 30,
+     "minLength": 0
+    },
+    "vendorName": {
+     "type": "string",
+     "maxLength": 150,
+     "minLength": 0
+    },
+    "description": {
+     "type": "string",
+     "maxLength": 1000,
+     "minLength": 0
+    }
+   },
+   "required": [
+    "type"
+   ]
+  },
+  "EquipmentMaintenanceResponse": {
+   "properties": {
+    "id": {
+     "type": "integer",
+     "format": "int64"
+    },
+    "equipmentId": {
+     "type": "integer",
+     "format": "int64"
+    },
+    "equipmentCode": {
+     "type": "string"
+    },
+    "equipmentName": {
+     "type": "string"
+    },
+    "type": {
+     "type": "string"
+    },
+    "status": {
+     "type": "string",
+     "enum": [
+      "OPEN",
+      "IN_PROGRESS",
+      "COMPLETED",
+      "CANCELLED"
+     ]
+    },
+    "reportedAt": {
+     "type": "string",
+     "format": "date-time"
+    },
+    "reportedBy": {
+     "type": "integer",
+     "format": "int64"
+    },
+    "startedAt": {
+     "type": "string",
+     "format": "date-time"
+    },
+    "completedAt": {
+     "type": "string",
+     "format": "date-time"
+    },
+    "cost": {
+     "type": "number"
+    },
+    "vendorName": {
+     "type": "string"
+    },
+    "description": {
+     "type": "string"
+    }
+   }
+  },
+  "CourseUpdateRequest": {
+   "properties": {
+    "courseCode": {
+     "type": "string",
+     "maxLength": 20,
+     "minLength": 0
+    },
+    "courseName": {
+     "type": "string",
+     "maxLength": 100,
+     "minLength": 0
+    },
+    "holeCount": {
+     "type": "integer",
+     "format": "int32",
+     "maximum": 18,
+     "minimum": 1
+    },
+    "sortOrder": {
+     "type": "integer",
+     "format": "int32",
+     "maximum": 999,
+     "minimum": 0
+    }
+   },
+   "required": [
+    "courseCode",
+    "courseName",
+    "holeCount"
+   ]
+  },
+  "CourseResponse": {
+   "properties": {
+    "id": {
+     "type": "integer",
+     "format": "int64"
+    },
+    "golfCourseId": {
+     "type": "integer",
+     "format": "int64"
+    },
+    "courseCode": {
+     "type": "string"
+    },
+    "courseName": {
+     "type": "string"
+    },
+    "holeCount": {
+     "type": "integer",
+     "format": "int32"
+    },
+    "sortOrder": {
+     "type": "integer",
+     "format": "int32"
+    },
+    "status": {
+     "type": "string",
+     "enum": [
+      "OPEN",
+      "MAINTENANCE",
+      "CLOSED"
+     ]
+    },
+    "active": {
+     "type": "boolean"
+    },
+    "totalPar": {
+     "type": "integer",
+     "format": "int32"
+    },
+    "registeredHoles": {
+     "type": "integer",
+     "format": "int32"
+    },
+    "createdAt": {
+     "type": "string",
+     "format": "date-time"
+    },
+    "updatedAt": {
+     "type": "string",
+     "format": "date-time"
+    }
+   }
+  },
+  "CourseHoleBulkRequest": {
+   "properties": {
+    "holes": {
+     "type": "array",
+     "items": {
+      "$ref": "#/components/schemas/CourseHoleRequest"
+     },
+     "maxItems": 18,
+     "minItems": 0
+    }
+   },
+   "required": [
+    "holes"
+   ]
+  },
+  "CourseHoleRequest": {
+   "properties": {
+    "holeNo": {
+     "type": "integer",
+     "format": "int32",
+     "maximum": 18,
+     "minimum": 1
+    },
+    "par": {
+     "type": "integer",
+     "format": "int32",
+     "maximum": 6,
+     "minimum": 3
+    },
+    "handicap": {
+     "type": "integer",
+     "format": "int32",
+     "maximum": 18,
+     "minimum": 1
+    },
+    "distanceBack": {
+     "type": "integer",
+     "format": "int32"
+    },
+    "distanceRegular": {
+     "type": "integer",
+     "format": "int32"
+    },
+    "distanceFront": {
+     "type": "integer",
+     "format": "int32"
+    },
+    "memo": {
+     "type": "string",
+     "maxLength": 500,
+     "minLength": 0
+    }
+   },
+   "required": [
+    "holeNo",
+    "par"
+   ]
+  },
+  "CourseScorecardResponse": {
+   "properties": {
+    "courseId": {
+     "type": "integer",
+     "format": "int64"
+    },
+    "courseCode": {
+     "type": "string"
+    },
+    "courseName": {
+     "type": "string"
+    },
+    "holeCount": {
+     "type": "integer",
+     "format": "int32"
+    },
+    "totalPar": {
+     "type": "integer",
+     "format": "int32"
+    },
+    "holes": {
+     "type": "array",
+     "items": {
+      "$ref": "#/components/schemas/CourseHoleResponse"
+     }
+    }
+   }
+  },
+  "ResourceCartUpdateRequest": {
+   "properties": {
+    "seatCount": {
+     "type": "integer",
+     "format": "int32",
+     "maximum": 10,
+     "minimum": 1
+    },
+    "purchaseDate": {
+     "type": "string",
+     "format": "date"
+    },
+    "memo": {
+     "type": "string",
+     "maxLength": 500,
+     "minLength": 0
+    }
+   },
+   "required": [
+    "seatCount"
+   ]
+  },
+  "ResourceCartResponse": {
+   "properties": {
+    "id": {
+     "type": "integer",
+     "format": "int64"
+    },
+    "golfCourseId": {
+     "type": "integer",
+     "format": "int64"
+    },
+    "cartNo": {
+     "type": "string"
+    },
+    "seatCount": {
+     "type": "integer",
+     "format": "int32"
+    },
+    "status": {
+     "type": "string",
+     "enum": [
+      "ACTIVE",
+      "MAINTENANCE",
+      "RETIRED"
+     ]
+    },
+    "purchaseDate": {
+     "type": "string",
+     "format": "date"
+    },
+    "lastMaintenanceAt": {
+     "type": "string",
+     "format": "date-time"
+    },
+    "memo": {
+     "type": "string"
+    },
+    "assignedRoundId": {
+     "type": "integer",
+     "format": "int64"
+    },
+    "createdAt": {
+     "type": "string",
+     "format": "date-time"
+    },
+    "updatedAt": {
+     "type": "string",
+     "format": "date-time"
+    }
+   }
+  },
+  "ResourceCaddieUpdateRequest": {
+   "properties": {
+    "name": {
+     "type": "string",
+     "maxLength": 100,
+     "minLength": 0
+    },
+    "phone": {
+     "type": "string",
+     "maxLength": 30,
+     "minLength": 0
+    },
+    "grade": {
+     "type": "string",
+     "maxLength": 10,
+     "minLength": 0
+    },
+    "hiredOn": {
+     "type": "string",
+     "format": "date"
+    },
+    "memo": {
+     "type": "string",
+     "maxLength": 500,
+     "minLength": 0
+    }
+   },
+   "required": [
+    "name"
+   ]
+  },
+  "ResourceCaddieResponse": {
+   "properties": {
+    "id": {
+     "type": "integer",
+     "format": "int64"
+    },
+    "golfCourseId": {
+     "type": "integer",
+     "format": "int64"
+    },
+    "caddieNo": {
+     "type": "string"
+    },
+    "name": {
+     "type": "string"
+    },
+    "phone": {
+     "type": "string"
+    },
+    "grade": {
+     "type": "string"
+    },
+    "status": {
+     "type": "string",
+     "enum": [
+      "ACTIVE",
+      "ON_LEAVE",
+      "RETIRED"
+     ]
+    },
+    "hiredOn": {
+     "type": "string",
+     "format": "date"
+    },
+    "memo": {
+     "type": "string"
+    },
+    "assignedRoundId": {
+     "type": "integer",
+     "format": "int64"
+    },
+    "createdAt": {
+     "type": "string",
+     "format": "date-time"
+    },
+    "updatedAt": {
+     "type": "string",
+     "format": "date-time"
+    }
+   }
+  },
+  "BoardUpdateRequest": {
+   "properties": {
+    "title": {
+     "type": "string",
+     "maxLength": 300,
+     "minLength": 0
+    },
+    "content": {
+     "type": "string"
+    },
+    "visibility": {
+     "type": "string",
+     "enum": [
+      "PUBLIC",
+      "PRIVATE",
+      "ADMIN_ONLY"
+     ]
+    },
+    "pinned": {
+     "type": "boolean"
+    },
+    "displayOrder": {
+     "type": "integer",
+     "format": "int32"
+    },
+    "publishStartAt": {
+     "type": "string",
+     "format": "date-time"
+    },
+    "publishEndAt": {
+     "type": "string",
+     "format": "date-time"
+    },
+    "eventStartAt": {
+     "type": "string",
+     "format": "date-time"
+    },
+    "eventEndAt": {
+     "type": "string",
+     "format": "date-time"
+    },
+    "inquiryCategory": {
+     "type": "string",
+     "maxLength": 40,
+     "minLength": 0
+    }
+   }
+  },
+  "BoardAttachment": {
+   "properties": {
+    "fileId": {
+     "type": "integer",
+     "format": "int64"
+    },
+    "displayOrder": {
+     "type": "integer",
+     "format": "int32"
+    },
+    "caption": {
+     "type": "string"
+    },
+    "attachedAt": {
+     "type": "string",
+     "format": "date-time"
+    },
+    "originalFilename": {
+     "type": "string"
+    },
+    "fileExtension": {
+     "type": "string"
+    },
+    "mimeType": {
+     "type": "string"
+    },
+    "fileCategory": {
+     "type": "string"
+    },
+    "fileSizeBytes": {
+     "type": "integer",
+     "format": "int64"
+    },
+    "imageWidth": {
+     "type": "integer",
+     "format": "int32"
+    },
+    "imageHeight": {
+     "type": "integer",
+     "format": "int32"
+    },
+    "uploadStatus": {
+     "type": "string"
+    },
+    "downloadUrl": {
+     "type": "string"
+    }
+   }
+  },
+  "BoardDetail": {
+   "properties": {
+    "id": {
+     "type": "integer",
+     "format": "int64"
+    },
+    "type": {
+     "type": "string",
+     "enum": [
+      "NOTICE",
+      "EVENT",
+      "FAQ",
+      "INQUIRY"
+     ]
+    },
+    "title": {
+     "type": "string"
+    },
+    "content": {
+     "type": "string"
+    },
+    "postStatus": {
+     "type": "string",
+     "enum": [
+      "DRAFT",
+      "PUBLISHED",
+      "HIDDEN",
+      "CLOSED"
+     ]
+    },
+    "visibility": {
+     "type": "string",
+     "enum": [
+      "PUBLIC",
+      "PRIVATE",
+      "ADMIN_ONLY"
+     ]
+    },
+    "pinned": {
+     "type": "boolean"
+    },
+    "displayOrder": {
+     "type": "integer",
+     "format": "int32"
+    },
+    "viewCount": {
+     "type": "integer",
+     "format": "int64"
+    },
+    "publishStartAt": {
+     "type": "string",
+     "format": "date-time"
+    },
+    "publishEndAt": {
+     "type": "string",
+     "format": "date-time"
+    },
+    "eventStartAt": {
+     "type": "string",
+     "format": "date-time"
+    },
+    "eventEndAt": {
+     "type": "string",
+     "format": "date-time"
+    },
+    "authorType": {
+     "type": "string"
+    },
+    "authorName": {
+     "type": "string"
+    },
+    "authorMemberId": {
+     "type": "integer",
+     "format": "int64"
+    },
+    "authorAdminUserId": {
+     "type": "integer",
+     "format": "int64"
+    },
+    "authorAdminName": {
+     "type": "string"
+    },
+    "guestName": {
+     "type": "string"
+    },
+    "guestPhone": {
+     "type": "string"
+    },
+    "guestEmail": {
+     "type": "string"
+    },
+    "reservationId": {
+     "type": "integer",
+     "format": "int64"
+    },
+    "inquiryCategory": {
+     "type": "string"
+    },
+    "inquiryStatus": {
+     "type": "string",
+     "enum": [
+      "RECEIVED",
+      "IN_PROGRESS",
+      "ANSWERED",
+      "CLOSED"
+     ]
+    },
+    "answerStatus": {
+     "type": "string",
+     "enum": [
+      "NOT_REQUIRED",
+      "WAITING",
+      "ANSWERED"
+     ]
+    },
+    "answerContent": {
+     "type": "string"
+    },
+    "answeredBy": {
+     "type": "integer",
+     "format": "int64"
+    },
+    "answeredByName": {
+     "type": "string"
+    },
+    "answeredAt": {
+     "type": "string",
+     "format": "date-time"
+    },
+    "attachments": {
+     "type": "array",
+     "items": {
+      "$ref": "#/components/schemas/BoardAttachment"
+     }
+    },
+    "createdAt": {
+     "type": "string",
+     "format": "date-time"
+    },
+    "updatedAt": {
+     "type": "string",
+     "format": "date-time"
+    },
+    "deletedAt": {
+     "type": "string",
+     "format": "date-time"
+    }
+   }
+  },
+  "BoardAttachmentRequest": {
+   "properties": {
+    "fileId": {
+     "type": "integer",
+     "format": "int64"
+    },
+    "displayOrder": {
+     "type": "integer",
+     "format": "int32",
+     "maximum": 32767
+    },
+    "caption": {
+     "type": "string",
+     "maxLength": 300,
+     "minLength": 0
+    }
+   },
+   "required": [
+    "fileId"
+   ]
+  },
+  "BoardAttachmentsRequest": {
+   "properties": {
+    "files": {
+     "type": "array",
+     "items": {
+      "$ref": "#/components/schemas/BoardAttachmentRequest"
+     },
+     "maxItems": 30,
+     "minItems": 0
+    }
+   },
+   "required": [
+    "files"
+   ]
+  },
+  "SystemAdminUserUpdateRequest": {
+   "properties": {
+    "displayName": {
+     "type": "string",
+     "maxLength": 80,
+     "minLength": 0
+    },
+    "role": {
+     "type": "string",
+     "minLength": 1
+    },
+    "email": {
+     "type": "string",
+     "format": "email",
+     "maxLength": 255,
+     "minLength": 0
+    },
+    "phone": {
+     "type": "string",
+     "maxLength": 30,
+     "minLength": 0
+    },
+    "department": {
+     "type": "string",
+     "maxLength": 50,
+     "minLength": 0
+    }
+   },
+   "required": [
+    "displayName",
+    "role"
+   ]
+  },
+  "SystemAdminUserResponse": {
+   "properties": {
+    "id": {
+     "type": "integer",
+     "format": "int64"
+    },
+    "username": {
+     "type": "string"
+    },
+    "displayName": {
+     "type": "string"
+    },
+    "role": {
+     "type": "string"
+    },
+    "active": {
+     "type": "boolean"
+    },
+    "email": {
+     "type": "string"
+    },
+    "phone": {
+     "type": "string"
+    },
+    "department": {
+     "type": "string"
+    },
+    "lastLoginAt": {
+     "type": "string",
+     "format": "date-time"
+    },
+    "createdAt": {
+     "type": "string",
+     "format": "date-time"
+    },
+    "updatedAt": {
+     "type": "string",
+     "format": "date-time"
+    },
+    "roles": {
+     "type": "array",
+     "items": {
+      "$ref": "#/components/schemas/SystemRoleSummary"
+     }
+    }
+   }
+  },
+  "SystemRoleSummary": {
+   "properties": {
+    "id": {
+     "type": "integer",
+     "format": "int64"
+    },
+    "code": {
+     "type": "string"
+    },
+    "name": {
+     "type": "string"
+    },
+    "active": {
+     "type": "boolean"
+    }
+   }
+  },
+  "SystemRoleIdsRequest": {
+   "properties": {
+    "roleIds": {
+     "type": "array",
+     "items": {
+      "type": "integer",
+      "format": "int64"
+     }
+    }
+   },
+   "required": [
+    "roleIds"
+   ]
+  },
+  "AccountingAccountRequest": {
+   "properties": {
+    "code": {
+     "type": "string",
+     "maxLength": 30,
+     "minLength": 0
+    },
+    "name": {
+     "type": "string",
+     "maxLength": 120,
+     "minLength": 0
+    },
+    "type": {
+     "type": "string",
+     "enum": [
+      "ASSET",
+      "LIABILITY",
+      "EQUITY",
+      "REVENUE",
+      "EXPENSE"
+     ]
+    },
+    "parentAccountId": {
+     "type": "integer",
+     "format": "int64"
+    }
+   },
+   "required": [
+    "code",
+    "name",
+    "type"
+   ]
+  },
+  "AccountingAccountResponse": {
+   "properties": {
+    "id": {
+     "type": "integer",
+     "format": "int64"
+    },
+    "code": {
+     "type": "string"
+    },
+    "name": {
+     "type": "string"
+    },
+    "type": {
+     "type": "string",
+     "enum": [
+      "ASSET",
+      "LIABILITY",
+      "EQUITY",
+      "REVENUE",
+      "EXPENSE"
+     ]
+    },
+    "parentAccountId": {
+     "type": "integer",
+     "format": "int64"
+    },
+    "active": {
+     "type": "boolean"
+    }
+   }
+  },
+  "StoreTenantStoreCreateRequest": {
+   "properties": {
+    "golfCourseId": {
+     "type": "integer",
+     "format": "int64"
+    },
+    "storeBrandId": {
+     "type": "integer",
+     "format": "int64"
+    },
+    "storeCode": {
+     "type": "string",
+     "maxLength": 40,
+     "minLength": 0
+    },
+    "storeName": {
+     "type": "string",
+     "maxLength": 150,
+     "minLength": 0
+    },
+    "storeType": {
+     "type": "string",
+     "enum": [
+      "RESTAURANT",
+      "CAFE"
+     ]
+    },
+    "location": {
+     "type": "string",
+     "maxLength": 200,
+     "minLength": 0
+    },
+    "leaseStartDate": {
+     "type": "string",
+     "format": "date"
+    },
+    "leaseEndDate": {
+     "type": "string",
+     "format": "date"
+    },
+    "monthlyRent": {
+     "type": "number"
+    },
+    "externalTenant": {
+     "type": "boolean"
+    },
+    "managerName": {
+     "type": "string",
+     "maxLength": 100,
+     "minLength": 0
+    },
+    "managerPhone": {
+     "type": "string",
+     "maxLength": 30,
+     "minLength": 0
+    },
+    "memo": {
+     "type": "string",
+     "maxLength": 500,
+     "minLength": 0
+    }
+   },
+   "required": [
+    "golfCourseId",
+    "storeCode",
+    "storeName",
+    "storeType"
+   ]
+  },
+  "StoreMenuItemCreateRequest": {
+   "properties": {
+    "menuCode": {
+     "type": "string",
+     "maxLength": 40,
+     "minLength": 0,
+     "pattern": "\\s*[A-Za-z0-9_-]+\\s*"
+    },
+    "categoryId": {
+     "type": "integer",
+     "format": "int64"
+    },
+    "menuName": {
+     "type": "string",
+     "maxLength": 150,
+     "minLength": 0
+    },
+    "description": {
+     "type": "string",
+     "maxLength": 1000,
+     "minLength": 0
+    },
+    "salePrice": {
+     "type": "number"
+    },
+    "menuImageFileId": {
+     "type": "integer",
+     "format": "int64"
+    },
+    "available": {
+     "type": "boolean"
+    },
+    "displayOrder": {
+     "type": "integer",
+     "format": "int32",
+     "maximum": 999999
+    }
+   },
+   "required": [
+    "menuCode",
+    "menuName",
+    "salePrice"
+   ]
+  },
+  "TeeTimeCreateRequest": {
+   "properties": {
+    "golfCourseId": {
+     "type": "integer",
+     "format": "int64"
+    },
+    "course": {
+     "type": "string",
+     "maxLength": 20,
+     "minLength": 0
+    },
+    "playDate": {
+     "type": "string",
+     "format": "date"
+    },
+    "startTime": {
+     "type": "string"
+    },
+    "holeType": {
+     "type": "string",
+     "pattern": "9H|18H|27H|36H"
+    },
+    "capacity": {
+     "type": "integer",
+     "format": "int32",
+     "maximum": 8,
+     "minimum": 1
+    },
+    "greenFee": {
+     "type": "number",
+     "minimum": 0
+    }
+   },
+   "required": [
+    "golfCourseId",
+    "playDate",
+    "startTime"
+   ]
+  },
+  "TeeTimeGenerateRequest": {
+   "properties": {
+    "golfCourseId": {
+     "type": "integer",
+     "format": "int64"
+    },
+    "course": {
+     "type": "string",
+     "maxLength": 20,
+     "minLength": 0
+    },
+    "fromDate": {
+     "type": "string",
+     "format": "date"
+    },
+    "toDate": {
+     "type": "string",
+     "format": "date"
+    },
+    "firstTime": {
+     "type": "string"
+    },
+    "lastTime": {
+     "type": "string"
+    },
+    "intervalMinutes": {
+     "type": "integer",
+     "format": "int32",
+     "maximum": 120,
+     "minimum": 5
+    },
+    "daysOfWeek": {
+     "type": "array",
+     "items": {
+      "type": "integer",
+      "format": "int32",
+      "maximum": 7,
+      "minimum": 1
+     },
+     "uniqueItems": true
+    },
+    "holeType": {
+     "type": "string",
+     "pattern": "9H|18H|27H|36H"
+    },
+    "capacity": {
+     "type": "integer",
+     "format": "int32",
+     "maximum": 8,
+     "minimum": 1
+    },
+    "greenFee": {
+     "type": "number",
+     "minimum": 0
+    }
+   },
+   "required": [
+    "firstTime",
+    "fromDate",
+    "golfCourseId",
+    "intervalMinutes",
+    "lastTime",
+    "toDate"
+   ]
+  },
+  "TeeTimeGenerateResult": {
+   "properties": {
+    "requested": {
+     "type": "integer",
+     "format": "int32"
+    },
+    "created": {
+     "type": "integer",
+     "format": "int32"
+    },
+    "skippedExisting": {
+     "type": "integer",
+     "format": "int32"
+    },
+    "skippedClosure": {
+     "type": "integer",
+     "format": "int32"
+    },
+    "skippedPast": {
+     "type": "integer",
+     "format": "int32"
+    },
+    "withoutGreenFee": {
+     "type": "integer",
+     "format": "int32"
+    }
+   }
+  },
+  "StoreOrderCreateRequest": {
+   "properties": {
+    "storeId": {
+     "type": "integer",
+     "format": "int64"
+    },
+    "orderType": {
+     "type": "string",
+     "enum": [
+      "DINE_IN",
+      "TAKEOUT"
+     ]
+    },
+    "memberId": {
+     "type": "integer",
+     "format": "int64"
+    },
+    "roundId": {
+     "type": "integer",
+     "format": "int64"
+    },
+    "customerName": {
+     "type": "string",
+     "maxLength": 100,
+     "minLength": 0
+    },
+    "customerPhone": {
+     "type": "string",
+     "maxLength": 30,
+     "minLength": 0
+    },
+    "specialRequest": {
+     "type": "string",
+     "maxLength": 1000,
+     "minLength": 0
+    },
+    "discountAmount": {
+     "type": "number"
+    },
+    "items": {
+     "type": "array",
+     "items": {
+      "$ref": "#/components/schemas/StoreOrderLineRequest"
+     },
+     "maxItems": 100,
+     "minItems": 0
+    }
+   },
+   "required": [
+    "items",
+    "storeId"
+   ]
+  },
+  "StoreOrderLineRequest": {
+   "properties": {
+    "menuItemId": {
+     "type": "integer",
+     "format": "int64"
+    },
+    "quantity": {
+     "type": "number",
+     "maximum": 999
+    },
+    "discountAmount": {
+     "type": "number"
+    },
+    "itemRequest": {
+     "type": "string",
+     "maxLength": 500,
+     "minLength": 0
+    }
+   },
+   "required": [
+    "menuItemId",
+    "quantity"
+   ]
+  },
+  "StoreOrderItemResponse": {
+   "properties": {
+    "id": {
+     "type": "integer",
+     "format": "int64"
+    },
+    "menuItemId": {
+     "type": "integer",
+     "format": "int64"
+    },
+    "menuName": {
+     "type": "string"
+    },
+    "quantity": {
+     "type": "number"
+    },
+    "unitPrice": {
+     "type": "number"
+    },
+    "discountAmount": {
+     "type": "number"
+    },
+    "lineAmount": {
+     "type": "number"
+    },
+    "status": {
+     "type": "string",
+     "enum": [
+      "ORDERED",
+      "PREPARING",
+      "READY",
+      "SERVED",
+      "CANCELLED"
+     ]
+    },
+    "itemRequest": {
+     "type": "string"
+    }
+   }
+  },
+  "StoreOrderResponse": {
+   "properties": {
+    "id": {
+     "type": "integer",
+     "format": "int64"
+    },
+    "orderNo": {
+     "type": "string"
+    },
+    "storeId": {
+     "type": "integer",
+     "format": "int64"
+    },
+    "storeName": {
+     "type": "string"
+    },
+    "golfCourseId": {
+     "type": "integer",
+     "format": "int64"
+    },
+    "memberId": {
+     "type": "integer",
+     "format": "int64"
+    },
+    "roundId": {
+     "type": "integer",
+     "format": "int64"
+    },
+    "customerName": {
+     "type": "string"
+    },
+    "customerPhone": {
+     "type": "string"
+    },
+    "orderType": {
+     "type": "string",
+     "enum": [
+      "DINE_IN",
+      "TAKEOUT"
+     ]
+    },
+    "status": {
+     "type": "string",
+     "enum": [
+      "PLACED",
+      "ACCEPTED",
+      "PREPARING",
+      "READY",
+      "COMPLETED",
+      "CANCELLED"
+     ]
+    },
+    "paymentStatus": {
+     "type": "string",
+     "enum": [
+      "UNPAID",
+      "PAID",
+      "REFUNDED"
+     ]
+    },
+    "subtotal": {
+     "type": "number"
+    },
+    "discountAmount": {
+     "type": "number"
+    },
+    "totalAmount": {
+     "type": "number"
+    },
+    "orderedAt": {
+     "type": "string",
+     "format": "date-time"
+    },
+    "acceptedAt": {
+     "type": "string",
+     "format": "date-time"
+    },
+    "completedAt": {
+     "type": "string",
+     "format": "date-time"
+    },
+    "paidAt": {
+     "type": "string",
+     "format": "date-time"
+    },
+    "specialRequest": {
+     "type": "string"
+    },
+    "cancelledAt": {
+     "type": "string",
+     "format": "date-time"
+    },
+    "cancelReason": {
+     "type": "string"
+    },
+    "items": {
+     "type": "array",
+     "items": {
+      "$ref": "#/components/schemas/StoreOrderItemResponse"
+     }
+    }
+   }
+  },
+  "StoreOrderRefundRequest": {
+   "properties": {
+    "reason": {
+     "type": "string",
+     "maxLength": 500,
+     "minLength": 0
+    }
+   }
+  },
+  "StoreOrderCancelItemRequest": {
+   "properties": {
+    "reason": {
+     "type": "string",
+     "maxLength": 500,
+     "minLength": 0
+    },
+    "orderDiscountAmount": {
+     "type": "number"
+    }
+   }
+  },
+  "StoreOrderCancelOrderRequest": {
+   "properties": {
+    "reason": {
+     "type": "string",
+     "maxLength": 500,
+     "minLength": 0
+    }
+   },
+   "required": [
+    "reason"
+   ]
+  },
+  "StoreBrandCreateRequest": {
+   "properties": {
+    "brandCode": {
+     "type": "string",
+     "maxLength": 40,
+     "minLength": 0,
+     "pattern": "\\s*[A-Za-z0-9_-]+\\s*"
+    },
+    "brandName": {
+     "type": "string",
+     "maxLength": 150,
+     "minLength": 0
+    },
+    "businessName": {
+     "type": "string",
+     "maxLength": 200,
+     "minLength": 0
+    },
+    "businessRegistrationNo": {
+     "type": "string",
+     "maxLength": 30,
+     "minLength": 0,
+     "pattern": "\\s*([0-9]+(-[0-9]+)*)?\\s*"
+    },
+    "contactName": {
+     "type": "string",
+     "maxLength": 100,
+     "minLength": 0
+    },
+    "contactPhone": {
+     "type": "string",
+     "maxLength": 30,
+     "minLength": 0
+    },
+    "contactEmail": {
+     "type": "string",
+     "format": "email",
+     "maxLength": 255,
+     "minLength": 0
+    }
+   },
+   "required": [
+    "brandCode",
+    "brandName"
+   ]
+  },
+  "HrShiftCreateRequest": {
+   "properties": {
+    "staffId": {
+     "type": "integer",
+     "format": "int64"
+    },
+    "workDate": {
+     "type": "string",
+     "format": "date"
+    },
+    "scheduledStart": {
+     "type": "string"
+    },
+    "scheduledEnd": {
+     "type": "string"
+    },
+    "memo": {
+     "type": "string",
+     "maxLength": 500,
+     "minLength": 0
+    }
+   },
+   "required": [
+    "scheduledEnd",
+    "scheduledStart",
+    "staffId",
+    "workDate"
+   ]
+  },
+  "HrClockRequest": {
+   "properties": {
+    "at": {
+     "type": "string",
+     "format": "date-time"
+    }
+   }
+  },
+  "SettlementResponse": {
+   "properties": {
+    "id": {
+     "type": "integer",
+     "format": "int64"
+    },
+    "settlementDate": {
+     "type": "string",
+     "format": "date"
+    },
+    "grossAmount": {
+     "type": "number"
+    },
+    "refundAmount": {
+     "type": "number"
+    },
+    "netAmount": {
+     "type": "number"
+    },
+    "status": {
+     "type": "string",
+     "enum": [
+      "OPEN",
+      "CLOSED"
+     ]
+    },
+    "createdAt": {
+     "type": "string",
+     "format": "date-time"
+    }
+   }
+  },
+  "BillingServiceFeeCreateRequest": {
+   "properties": {
+    "golfCourseId": {
+     "type": "integer",
+     "format": "int64"
+    },
+    "feeType": {
+     "type": "string",
+     "enum": [
+      "CADDIE_FEE",
+      "CART_FEE",
+      "RENTAL",
+      "LOCKER",
+      "ETC"
+     ]
+    },
+    "name": {
+     "type": "string",
+     "maxLength": 100,
+     "minLength": 0
+    },
+    "chargeUnit": {
+     "type": "string",
+     "enum": [
+      "TEAM",
+      "PLAYER"
+     ]
+    },
+    "holeBasis": {
+     "type": "integer",
+     "format": "int32"
+    },
+    "amount": {
+     "type": "number"
+    },
+    "validFrom": {
+     "type": "string",
+     "format": "date"
+    },
+    "validTo": {
+     "type": "string",
+     "format": "date"
+    },
+    "active": {
+     "type": "boolean"
+    }
+   },
+   "required": [
+    "amount",
+    "feeType",
+    "golfCourseId",
+    "name"
+   ]
+  },
+  "BillingPaymentCreateRequest": {
+   "properties": {
+    "roundPlayerId": {
+     "type": "integer",
+     "format": "int64"
+    },
+    "method": {
+     "type": "string",
+     "enum": [
+      "CASH",
+      "CARD",
+      "BANK_TRANSFER",
+      "KAKAO_PAY",
+      "NAVER_PAY",
+      "PREPAID",
+      "ETC"
+     ]
+    },
+    "amount": {
+     "type": "number"
+    },
+    "approvalNo": {
+     "type": "string",
+     "maxLength": 100,
+     "minLength": 0
+    },
+    "memo": {
+     "type": "string",
+     "maxLength": 200,
+     "minLength": 0
+    }
+   },
+   "required": [
+    "amount",
+    "method"
+   ]
+  },
+  "BillingPaymentResponse": {
+   "properties": {
+    "id": {
+     "type": "integer",
+     "format": "int64"
+    },
+    "roundId": {
+     "type": "integer",
+     "format": "int64"
+    },
+    "roundPlayerId": {
+     "type": "integer",
+     "format": "int64"
+    },
+    "playerName": {
+     "type": "string"
+    },
+    "method": {
+     "type": "string",
+     "enum": [
+      "CASH",
+      "CARD",
+      "BANK_TRANSFER",
+      "KAKAO_PAY",
+      "NAVER_PAY",
+      "PREPAID",
+      "ETC"
+     ]
+    },
+    "amount": {
+     "type": "number"
+    },
+    "status": {
+     "type": "string",
+     "enum": [
+      "PAID",
+      "CANCELLED"
+     ]
+    },
+    "approvalNo": {
+     "type": "string"
+    },
+    "memo": {
+     "type": "string"
+    },
+    "paidAt": {
+     "type": "string",
+     "format": "date-time"
+    },
+    "cancelledAt": {
+     "type": "string",
+     "format": "date-time"
+    },
+    "cancelReason": {
+     "type": "string"
+    },
+    "receivedBy": {
+     "type": "integer",
+     "format": "int64"
+    }
+   }
+  },
+  "BillingReasonRequest": {
+   "properties": {
+    "reason": {
+     "type": "string",
+     "maxLength": 200,
+     "minLength": 0
+    }
+   },
+   "required": [
+    "reason"
+   ]
+  },
+  "BillingChargeCreateRequest": {
+   "properties": {
+    "roundPlayerId": {
+     "type": "integer",
+     "format": "int64"
+    },
+    "serviceFeeId": {
+     "type": "integer",
+     "format": "int64"
+    },
+    "chargeType": {
+     "type": "string",
+     "enum": [
+      "GREEN_FEE",
+      "CADDIE_FEE",
+      "CART_FEE",
+      "RENTAL",
+      "LOCKER",
+      "FNB",
+      "ETC"
+     ]
+    },
+    "description": {
+     "type": "string",
+     "maxLength": 200,
+     "minLength": 0
+    },
+    "unitPrice": {
+     "type": "number"
+    },
+    "quantity": {
+     "type": "integer",
+     "format": "int32",
+     "maximum": 100,
+     "minimum": 1
+    },
+    "discountAmount": {
+     "type": "number"
+    }
+   }
+  },
+  "BillingChargeResponse": {
+   "properties": {
+    "id": {
+     "type": "integer",
+     "format": "int64"
+    },
+    "roundId": {
+     "type": "integer",
+     "format": "int64"
+    },
+    "roundPlayerId": {
+     "type": "integer",
+     "format": "int64"
+    },
+    "playerName": {
+     "type": "string"
+    },
+    "chargeType": {
+     "type": "string",
+     "enum": [
+      "GREEN_FEE",
+      "CADDIE_FEE",
+      "CART_FEE",
+      "RENTAL",
+      "LOCKER",
+      "FNB",
+      "ETC"
+     ]
+    },
+    "description": {
+     "type": "string"
+    },
+    "unitPrice": {
+     "type": "number"
+    },
+    "quantity": {
+     "type": "integer",
+     "format": "int32"
+    },
+    "discountAmount": {
+     "type": "number"
+    },
+    "amount": {
+     "type": "number"
+    },
+    "voided": {
+     "type": "boolean"
+    },
+    "voidedAt": {
+     "type": "string",
+     "format": "date-time"
+    },
+    "voidReason": {
+     "type": "string"
+    },
+    "createdBy": {
+     "type": "integer",
+     "format": "int64"
+    },
+    "createdAt": {
+     "type": "string",
+     "format": "date-time"
+    }
+   }
+  },
+  "RoundCourseRequest": {
+   "properties": {
+    "courseId": {
+     "type": "integer",
+     "format": "int64"
+    }
+   },
+   "required": [
+    "courseId"
+   ]
+  },
+  "BillingBillSummary": {
+   "properties": {
+    "chargeTotal": {
+     "type": "number"
+    },
+    "discountTotal": {
+     "type": "number"
+    },
+    "paidTotal": {
+     "type": "number"
+    },
+    "balance": {
+     "type": "number"
+    }
+   }
+  },
+  "RoundAssignmentResponse": {
+   "properties": {
+    "id": {
+     "type": "integer",
+     "format": "int64"
+    },
+    "roundId": {
+     "type": "integer",
+     "format": "int64"
+    },
+    "resourceType": {
+     "type": "string",
+     "enum": [
+      "CADDIE",
+      "CART"
+     ]
+    },
+    "resourceId": {
+     "type": "integer",
+     "format": "int64"
+    },
+    "label": {
+     "type": "string"
+    },
+    "active": {
+     "type": "boolean"
+    },
+    "assignedAt": {
+     "type": "string",
+     "format": "date-time"
+    },
+    "releasedAt": {
+     "type": "string",
+     "format": "date-time"
+    },
+    "assignedBy": {
+     "type": "integer",
+     "format": "int64"
+    },
+    "releaseReason": {
+     "type": "string"
+    }
+   }
+  },
+  "RoundCourseResponse": {
+   "properties": {
+    "id": {
+     "type": "integer",
+     "format": "int64"
+    },
+    "seqNo": {
+     "type": "integer",
+     "format": "int32"
+    },
+    "courseId": {
+     "type": "integer",
+     "format": "int64"
+    },
+    "courseName": {
+     "type": "string"
+    },
+    "startedAt": {
+     "type": "string",
+     "format": "date-time"
+    },
+    "finishedAt": {
+     "type": "string",
+     "format": "date-time"
+    }
+   }
+  },
+  "RoundDetail": {
+   "properties": {
+    "id": {
+     "type": "integer",
+     "format": "int64"
+    },
+    "roundNo": {
+     "type": "string"
+    },
+    "golfCourseId": {
+     "type": "integer",
+     "format": "int64"
+    },
+    "reservationId": {
+     "type": "integer",
+     "format": "int64"
+    },
+    "teeTimeId": {
+     "type": "integer",
+     "format": "int64"
+    },
+    "playDate": {
+     "type": "string",
+     "format": "date"
+    },
+    "teeOffTime": {
+     "type": "string"
+    },
+    "plannedHoles": {
+     "type": "integer",
+     "format": "int32"
+    },
+    "status": {
+     "type": "string",
+     "enum": [
+      "CHECKED_IN",
+      "PLAYING",
+      "FINISHED",
+      "CANCELLED"
+     ]
+    },
+    "currentCourseId": {
+     "type": "integer",
+     "format": "int64"
+    },
+    "currentCourseName": {
+     "type": "string"
+    },
+    "checkedInAt": {
+     "type": "string",
+     "format": "date-time"
+    },
+    "startedAt": {
+     "type": "string",
+     "format": "date-time"
+    },
+    "finishedAt": {
+     "type": "string",
+     "format": "date-time"
+    },
+    "cancelledAt": {
+     "type": "string",
+     "format": "date-time"
+    },
+    "cancelReason": {
+     "type": "string"
+    },
+    "settlementStatus": {
+     "type": "string",
+     "enum": [
+      "UNPAID",
+      "PARTIAL",
+      "PAID"
+     ]
+    },
+    "memo": {
+     "type": "string"
+    },
+    "createdBy": {
+     "type": "integer",
+     "format": "int64"
+    },
+    "version": {
+     "type": "integer",
+     "format": "int64"
+    },
+    "createdAt": {
+     "type": "string",
+     "format": "date-time"
+    },
+    "updatedAt": {
+     "type": "string",
+     "format": "date-time"
+    },
+    "players": {
+     "type": "array",
+     "items": {
+      "$ref": "#/components/schemas/RoundPlayerResponse"
+     }
+    },
+    "courses": {
+     "type": "array",
+     "items": {
+      "$ref": "#/components/schemas/RoundCourseResponse"
+     }
+    },
+    "assignments": {
+     "type": "array",
+     "items": {
+      "$ref": "#/components/schemas/RoundAssignmentResponse"
+     }
+    },
+    "billing": {
+     "$ref": "#/components/schemas/BillingBillSummary"
+    }
+   }
+  },
+  "RoundPlayerRequest": {
+   "properties": {
+    "memberId": {
+     "type": "integer",
+     "format": "int64"
+    },
+    "name": {
+     "type": "string",
+     "maxLength": 100,
+     "minLength": 0
+    },
+    "phone": {
+     "type": "string",
+     "maxLength": 30,
+     "minLength": 0
+    },
+    "handicap": {
+     "type": "integer",
+     "format": "int32",
+     "maximum": 54,
+     "minimum": 0
+    },
+    "lockerNo": {
+     "type": "string",
+     "maxLength": 10,
+     "minLength": 0
+    }
+   }
+  },
+  "RoundCancelRequest": {
+   "properties": {
+    "reason": {
+     "type": "string",
+     "maxLength": 500,
+     "minLength": 0
+    }
+   },
+   "required": [
+    "reason"
+   ]
+  },
+  "RoundAssignRequest": {
+   "properties": {
+    "resourceType": {
+     "type": "string",
+     "enum": [
+      "CADDIE",
+      "CART"
+     ]
+    },
+    "resourceId": {
+     "type": "integer",
+     "format": "int64"
+    }
+   },
+   "required": [
+    "resourceId",
+    "resourceType"
+   ]
+  },
+  "RoundSwapRequest": {
+   "properties": {
+    "resourceId": {
+     "type": "integer",
+     "format": "int64"
+    },
+    "reason": {
+     "type": "string",
+     "maxLength": 200,
+     "minLength": 0
+    }
+   },
+   "required": [
+    "resourceId"
+   ]
+  },
+  "RoundReleaseRequest": {
+   "properties": {
+    "reason": {
+     "type": "string",
+     "maxLength": 200,
+     "minLength": 0
+    }
+   }
+  },
+  "RoundCheckInRequest": {
+   "properties": {
+    "reservationId": {
+     "type": "integer",
+     "format": "int64"
+    },
+    "golfCourseId": {
+     "type": "integer",
+     "format": "int64"
+    },
+    "teeTimeId": {
+     "type": "integer",
+     "format": "int64"
+    },
+    "playDate": {
+     "type": "string",
+     "format": "date"
+    },
+    "teeOffTime": {
+     "type": "string"
+    },
+    "plannedHoles": {
+     "type": "integer",
+     "format": "int32"
+    },
+    "memo": {
+     "type": "string",
+     "maxLength": 500,
+     "minLength": 0
+    },
+    "players": {
+     "type": "array",
+     "items": {
+      "$ref": "#/components/schemas/RoundPlayerRequest"
+     },
+     "maxItems": 8,
+     "minItems": 0
+    }
+   }
+  },
+  "SystemRoleCreateRequest": {
+   "properties": {
+    "code": {
+     "type": "string",
+     "maxLength": 40,
+     "minLength": 0,
+     "pattern": "^[A-Z0-9_]+$"
+    },
+    "name": {
+     "type": "string",
+     "maxLength": 100,
+     "minLength": 0
+    },
+    "description": {
+     "type": "string",
+     "maxLength": 500,
+     "minLength": 0
+    },
+    "permissionCodes": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     },
+     "uniqueItems": true
+    }
+   },
+   "required": [
+    "code",
+    "name"
+   ]
+  },
+  "ReservationCreateRequest": {
+   "properties": {
+    "teeTimeId": {
+     "type": "integer",
+     "format": "int64"
+    },
+    "memberId": {
+     "type": "integer",
+     "format": "int64"
+    },
+    "playerCount": {
+     "type": "integer",
+     "format": "int32",
+     "maximum": 8,
+     "minimum": 1
+    },
+    "memo": {
+     "type": "string",
+     "maxLength": 500,
+     "minLength": 0
+    },
+    "companions": {
+     "type": "array",
+     "items": {
+      "$ref": "#/components/schemas/ReservationPlayerRequest"
+     },
+     "maxItems": 7,
+     "minItems": 0
+    }
+   },
+   "required": [
+    "memberId",
+    "playerCount",
+    "teeTimeId"
+   ]
+  },
+  "ReservationPlayerRequest": {
+   "properties": {
+    "name": {
+     "type": "string",
+     "maxLength": 100,
+     "minLength": 0
+    },
+    "phone": {
+     "type": "string",
+     "maxLength": 30,
+     "minLength": 0
+    },
+    "memberId": {
+     "type": "integer",
+     "format": "int64"
+    }
+   },
+   "required": [
+    "name"
+   ]
+  },
+  "ReservationDetail": {
+   "properties": {
+    "id": {
+     "type": "integer",
+     "format": "int64"
+    },
+    "reservationNo": {
+     "type": "string"
+    },
+    "status": {
+     "type": "string",
+     "enum": [
+      "PENDING",
+      "PENDING_PAYMENT",
+      "PAYING",
+      "CONFIRMED",
+      "REFUND_PENDING",
+      "CANCELLED",
+      "COMPLETED",
+      "NO_SHOW",
+      "FAILED"
+     ]
+    },
+    "memberId": {
+     "type": "integer",
+     "format": "int64"
+    },
+    "memberName": {
+     "type": "string"
+    },
+    "memberPhone": {
+     "type": "string"
+    },
+    "golfCourseId": {
+     "type": "integer",
+     "format": "int64"
+    },
+    "golfCourseName": {
+     "type": "string"
+    },
+    "teeTimeId": {
+     "type": "integer",
+     "format": "int64"
+    },
+    "teeTime": {
+     "$ref": "#/components/schemas/ReservationTeeTimeSummary"
+    },
+    "playAt": {
+     "type": "string",
+     "format": "date-time"
+    },
+    "playerCount": {
+     "type": "integer",
+     "format": "int32"
+    },
+    "greenFeeAmount": {
+     "type": "number"
+    },
+    "discountAmount": {
+     "type": "number"
+    },
+    "totalAmount": {
+     "type": "number"
+    },
+    "paidAmount": {
+     "type": "number"
+    },
+    "memo": {
+     "type": "string"
+    },
+    "reservedAt": {
+     "type": "string",
+     "format": "date-time"
+    },
+    "confirmedAt": {
+     "type": "string",
+     "format": "date-time"
+    },
+    "cancelledAt": {
+     "type": "string",
+     "format": "date-time"
+    },
+    "cancelReason": {
+     "type": "string"
+    },
+    "paymentStartedAt": {
+     "type": "string",
+     "format": "date-time"
+    },
+    "updatedAt": {
+     "type": "string",
+     "format": "date-time"
+    },
+    "version": {
+     "type": "integer",
+     "format": "int64"
+    },
+    "roundId": {
+     "type": "integer",
+     "format": "int64"
+    },
+    "players": {
+     "type": "array",
+     "items": {
+      "$ref": "#/components/schemas/ReservationPlayerResponse"
+     }
+    },
+    "payments": {
+     "type": "array",
+     "items": {
+      "$ref": "#/components/schemas/ReservationPaymentResponse"
+     }
+    },
+    "histories": {
+     "type": "array",
+     "items": {
+      "$ref": "#/components/schemas/ReservationHistoryResponse"
+     }
+    }
+   }
+  },
+  "ReservationHistoryResponse": {
+   "properties": {
+    "id": {
+     "type": "integer",
+     "format": "int64"
+    },
+    "actionType": {
+     "type": "string"
+    },
+    "beforeStatus": {
+     "type": "string"
+    },
+    "afterStatus": {
+     "type": "string"
+    },
+    "beforeTeeTimeId": {
+     "type": "integer",
+     "format": "int64"
+    },
+    "afterTeeTimeId": {
+     "type": "integer",
+     "format": "int64"
+    },
+    "beforeAmount": {
+     "type": "number"
+    },
+    "afterAmount": {
+     "type": "number"
+    },
+    "reason": {
+     "type": "string"
+    },
+    "actorMemberId": {
+     "type": "integer",
+     "format": "int64"
+    },
+    "createdAt": {
+     "type": "string",
+     "format": "date-time"
+    }
+   }
+  },
+  "ReservationPaymentResponse": {
+   "properties": {
+    "id": {
+     "type": "integer",
+     "format": "int64"
+    },
+    "paymentType": {
+     "type": "string"
+    },
+    "status": {
+     "type": "string"
+    },
+    "method": {
+     "type": "string"
+    },
+    "pgProvider": {
+     "type": "string"
+    },
+    "pgTransactionId": {
+     "type": "string"
+    },
+    "erp": {
+     "type": "boolean"
+    },
+    "amount": {
+     "type": "number"
+    },
+    "requestedAt": {
+     "type": "string",
+     "format": "date-time"
+    },
+    "completedAt": {
+     "type": "string",
+     "format": "date-time"
+    },
+    "refundedAt": {
+     "type": "string",
+     "format": "date-time"
+    },
+    "failureReason": {
+     "type": "string"
+    }
+   }
+  },
+  "ReservationPlayerResponse": {
+   "properties": {
+    "id": {
+     "type": "integer",
+     "format": "int64"
+    },
+    "order": {
+     "type": "integer",
+     "format": "int32"
+    },
+    "name": {
+     "type": "string"
+    },
+    "phone": {
+     "type": "string"
+    },
+    "memberId": {
+     "type": "integer",
+     "format": "int64"
+    },
+    "bookingMember": {
+     "type": "boolean"
+    }
+   }
+  },
+  "ReservationTeeTimeSummary": {
+   "properties": {
+    "id": {
+     "type": "integer",
+     "format": "int64"
+    },
+    "playDate": {
+     "type": "string",
+     "format": "date"
+    },
+    "startTime": {
+     "type": "string"
+    },
+    "course": {
+     "type": "string"
+    },
+    "holeType": {
+     "type": "string"
+    },
+    "capacity": {
+     "type": "integer",
+     "format": "int32"
+    },
+    "greenFee": {
+     "type": "number"
+    },
+    "status": {
+     "type": "string"
+    }
+   }
+  },
+  "ReservationPaymentRequest": {
+   "properties": {
+    "paymentMethod": {
+     "type": "string",
+     "minLength": 1,
+     "pattern": "CARD|CASH|BANK_TRANSFER|KAKAO_PAY|NAVER_PAY"
+    }
+   },
+   "required": [
+    "paymentMethod"
+   ]
+  },
+  "ReservationCancelRequest": {
+   "properties": {
+    "reason": {
+     "type": "string",
+     "maxLength": 500,
+     "minLength": 0
+    }
+   }
+  },
+  "RentalCreateRequest": {
+   "properties": {
+    "golfCourseId": {
+     "type": "integer",
+     "format": "int64"
+    },
+    "reservationId": {
+     "type": "integer",
+     "format": "int64"
+    },
+    "roundId": {
+     "type": "integer",
+     "format": "int64"
+    },
+    "memberId": {
+     "type": "integer",
+     "format": "int64"
+    },
+    "renterName": {
+     "type": "string",
+     "maxLength": 100,
+     "minLength": 0
+    },
+    "renterPhone": {
+     "type": "string",
+     "maxLength": 30,
+     "minLength": 0
+    },
+    "memo": {
+     "type": "string",
+     "maxLength": 500,
+     "minLength": 0
+    },
+    "items": {
+     "type": "array",
+     "items": {
+      "$ref": "#/components/schemas/RentalItemRequest"
+     },
+     "maxItems": 50,
+     "minItems": 0
+    }
+   },
+   "required": [
+    "golfCourseId",
+    "items"
+   ]
+  },
+  "RentalItemRequest": {
+   "properties": {
+    "rentalEquipmentId": {
+     "type": "integer",
+     "format": "int64"
+    },
+    "equipmentId": {
+     "type": "integer",
+     "format": "int64"
+    },
+    "quantity": {
+     "type": "integer",
+     "format": "int32",
+     "maximum": 1000
+    },
+    "dailyRentalFee": {
+     "type": "number"
+    },
+    "rentalDays": {
+     "type": "integer",
+     "format": "int32",
+     "maximum": 365
+    },
+    "depositAmount": {
+     "type": "number"
+    },
+    "conditionOut": {
+     "type": "string",
+     "maxLength": 500,
+     "minLength": 0
+    }
+   },
+   "required": [
+    "quantity",
+    "rentalEquipmentId"
+   ]
+  },
+  "RentalBalance": {
+   "properties": {
+    "rentalFeeTotal": {
+     "type": "number"
+    },
+    "rentalFeePaid": {
+     "type": "number"
+    },
+    "damageFeeTotal": {
+     "type": "number"
+    },
+    "damageFeePaid": {
+     "type": "number"
+    },
+    "feeDue": {
+     "type": "number"
+    },
+    "feeUnpaid": {
+     "type": "number"
+    },
+    "depositTotal": {
+     "type": "number"
+    },
+    "depositPaid": {
+     "type": "number"
+    },
+    "refunded": {
+     "type": "number"
+    },
+    "depositHeld": {
+     "type": "number"
+    },
+    "netReceived": {
+     "type": "number"
+    },
+    "settlementAmount": {
+     "type": "number"
+    }
+   }
+  },
+  "RentalDetailResponse": {
+   "properties": {
+    "id": {
+     "type": "integer",
+     "format": "int64"
+    },
+    "rentalNo": {
+     "type": "string"
+    },
+    "golfCourseId": {
+     "type": "integer",
+     "format": "int64"
+    },
+    "reservationId": {
+     "type": "integer",
+     "format": "int64"
+    },
+    "roundId": {
+     "type": "integer",
+     "format": "int64"
+    },
+    "memberId": {
+     "type": "integer",
+     "format": "int64"
+    },
+    "renterName": {
+     "type": "string"
+    },
+    "renterPhone": {
+     "type": "string"
+    },
+    "status": {
+     "type": "string",
+     "enum": [
+      "RESERVED",
+      "RENTED",
+      "PARTIALLY_RETURNED",
+      "RETURNED",
+      "CANCELLED",
+      "OVERDUE"
+     ]
+    },
+    "rentedAt": {
+     "type": "string",
+     "format": "date-time"
+    },
+    "dueAt": {
+     "type": "string",
+     "format": "date-time"
+    },
+    "returnedAt": {
+     "type": "string",
+     "format": "date-time"
+    },
+    "rentalFeeTotal": {
+     "type": "number"
+    },
+    "depositTotal": {
+     "type": "number"
+    },
+    "damageFeeTotal": {
+     "type": "number"
+    },
+    "overdue": {
+     "type": "boolean"
+    },
+    "receivedBy": {
+     "type": "integer",
+     "format": "int64"
+    },
+    "returnedTo": {
+     "type": "integer",
+     "format": "int64"
+    },
+    "memo": {
+     "type": "string"
+    },
+    "createdAt": {
+     "type": "string",
+     "format": "date-time"
+    },
+    "items": {
+     "type": "array",
+     "items": {
+      "$ref": "#/components/schemas/RentalItemResponse"
+     }
+    },
+    "payments": {
+     "type": "array",
+     "items": {
+      "$ref": "#/components/schemas/RentalPaymentResponse"
+     }
+    },
+    "history": {
+     "type": "array",
+     "items": {
+      "$ref": "#/components/schemas/RentalHistoryResponse"
+     }
+    },
+    "balance": {
+     "$ref": "#/components/schemas/RentalBalance"
+    }
+   }
+  },
+  "RentalHistoryResponse": {
+   "properties": {
+    "id": {
+     "type": "integer",
+     "format": "int64"
+    },
+    "itemId": {
+     "type": "integer",
+     "format": "int64"
+    },
+    "action": {
+     "type": "string",
+     "enum": [
+      "RESERVED",
+      "ISSUED",
+      "RETURNED",
+      "EXTENDED",
+      "DAMAGED",
+      "LOST",
+      "CANCELLED",
+      "FEE_CHANGED"
+     ]
+    },
+    "quantity": {
+     "type": "integer",
+     "format": "int32"
+    },
+    "conditionNote": {
+     "type": "string"
+    },
+    "actorAdminUserId": {
+     "type": "integer",
+     "format": "int64"
+    },
+    "occurredAt": {
+     "type": "string",
+     "format": "date-time"
+    }
+   }
+  },
+  "RentalItemResponse": {
+   "properties": {
+    "id": {
+     "type": "integer",
+     "format": "int64"
+    },
+    "rentalEquipmentId": {
+     "type": "integer",
+     "format": "int64"
+    },
+    "equipmentCode": {
+     "type": "string"
+    },
+    "equipmentName": {
+     "type": "string"
+    },
+    "equipmentId": {
+     "type": "integer",
+     "format": "int64"
+    },
+    "quantity": {
+     "type": "integer",
+     "format": "int32"
+    },
+    "returnedQuantity": {
+     "type": "integer",
+     "format": "int32"
+    },
+    "outstandingQuantity": {
+     "type": "integer",
+     "format": "int32"
+    },
+    "damagedQuantity": {
+     "type": "integer",
+     "format": "int32"
+    },
+    "lostQuantity": {
+     "type": "integer",
+     "format": "int32"
+    },
+    "dailyRentalFee": {
+     "type": "number"
+    },
+    "rentalDays": {
+     "type": "integer",
+     "format": "int32"
+    },
+    "rentalFee": {
+     "type": "number"
+    },
+    "depositAmount": {
+     "type": "number"
+    },
+    "depositTotal": {
+     "type": "number"
+    },
+    "damageFee": {
+     "type": "number"
+    },
+    "status": {
+     "type": "string",
+     "enum": [
+      "RESERVED",
+      "RENTED",
+      "PARTIALLY_RETURNED",
+      "RETURNED",
+      "LOST",
+      "DAMAGED",
+      "CANCELLED"
+     ]
+    },
+    "conditionOut": {
+     "type": "string"
+    },
+    "conditionIn": {
+     "type": "string"
+    },
+    "returnedAt": {
+     "type": "string",
+     "format": "date-time"
+    }
+   }
+  },
+  "RentalPaymentResponse": {
+   "properties": {
+    "id": {
+     "type": "integer",
+     "format": "int64"
+    },
+    "type": {
+     "type": "string",
+     "enum": [
+      "RENTAL_FEE",
+      "DEPOSIT",
+      "DAMAGE_FEE",
+      "REFUND"
+     ]
+    },
+    "method": {
+     "type": "string",
+     "enum": [
+      "CASH",
+      "CARD",
+      "BANK_TRANSFER",
+      "KAKAO_PAY",
+      "NAVER_PAY",
+      "ETC"
+     ]
+    },
+    "amount": {
+     "type": "number"
+    },
+    "status": {
+     "type": "string",
+     "enum": [
+      "PAID",
+      "CANCELLED",
+      "REFUNDED"
+     ]
+    },
+    "approvalNo": {
+     "type": "string"
+    },
+    "paidAt": {
+     "type": "string",
+     "format": "date-time"
+    },
+    "cancelledAt": {
+     "type": "string",
+     "format": "date-time"
+    },
+    "receivedBy": {
+     "type": "integer",
+     "format": "int64"
+    }
+   }
+  },
+  "RentalReturnItemRequest": {
+   "properties": {
+    "itemId": {
+     "type": "integer",
+     "format": "int64"
+    },
+    "returnedQuantity": {
+     "type": "integer",
+     "format": "int32"
+    },
+    "damagedQuantity": {
+     "type": "integer",
+     "format": "int32"
+    },
+    "lostQuantity": {
+     "type": "integer",
+     "format": "int32"
+    },
+    "conditionIn": {
+     "type": "string",
+     "maxLength": 500,
+     "minLength": 0
+    },
+    "damageFee": {
+     "type": "number"
+    }
+   },
+   "required": [
+    "itemId"
+   ]
+  },
+  "RentalReturnRequest": {
+   "properties": {
+    "items": {
+     "type": "array",
+     "items": {
+      "$ref": "#/components/schemas/RentalReturnItemRequest"
+     },
+     "maxItems": 50,
+     "minItems": 0
+    }
+   },
+   "required": [
+    "items"
+   ]
+  },
+  "RentalPaymentRequest": {
+   "properties": {
+    "type": {
+     "type": "string",
+     "enum": [
+      "RENTAL_FEE",
+      "DEPOSIT",
+      "DAMAGE_FEE",
+      "REFUND"
+     ]
+    },
+    "method": {
+     "type": "string",
+     "enum": [
+      "CASH",
+      "CARD",
+      "BANK_TRANSFER",
+      "KAKAO_PAY",
+      "NAVER_PAY",
+      "ETC"
+     ]
+    },
+    "amount": {
+     "type": "number"
+    },
+    "approvalNo": {
+     "type": "string",
+     "maxLength": 100,
+     "minLength": 0
+    }
+   },
+   "required": [
+    "amount",
+    "method",
+    "type"
+   ]
+  },
+  "RentalReasonRequest": {
+   "properties": {
+    "reason": {
+     "type": "string",
+     "maxLength": 500,
+     "minLength": 0
+    }
+   }
+  },
+  "RentalIssueItemRequest": {
+   "properties": {
+    "itemId": {
+     "type": "integer",
+     "format": "int64"
+    },
+    "equipmentId": {
+     "type": "integer",
+     "format": "int64"
+    },
+    "conditionOut": {
+     "type": "string",
+     "maxLength": 500,
+     "minLength": 0
+    }
+   },
+   "required": [
+    "itemId"
+   ]
+  },
+  "RentalIssueRequest": {
+   "properties": {
+    "dueAt": {
+     "type": "string",
+     "format": "date-time"
+    },
+    "items": {
+     "type": "array",
+     "items": {
+      "$ref": "#/components/schemas/RentalIssueItemRequest"
+     }
+    }
+   }
+  },
+  "RentalExtendRequest": {
+   "properties": {
+    "dueAt": {
+     "type": "string",
+     "format": "date-time"
+    },
+    "addRentalDays": {
+     "type": "integer",
+     "format": "int32",
+     "maximum": 365
+    },
+    "reason": {
+     "type": "string",
+     "maxLength": 500,
+     "minLength": 0
+    }
+   },
+   "required": [
+    "dueAt"
+   ]
+  },
+  "RentalMarkOverdueResult": {
+   "properties": {
+    "count": {
+     "type": "integer",
+     "format": "int32"
+    },
+    "rentalIds": {
+     "type": "array",
+     "items": {
+      "type": "integer",
+      "format": "int64"
+     }
+    }
+   }
+  },
+  "RentalEquipmentCreateRequest": {
+   "properties": {
+    "code": {
+     "type": "string",
+     "maxLength": 40,
+     "minLength": 0
+    },
+    "name": {
+     "type": "string",
+     "maxLength": 150,
+     "minLength": 0
+    },
+    "category": {
+     "type": "string",
+     "enum": [
+      "CLUB",
+      "SHOES",
+      "WEAR",
+      "BAG",
+      "UMBRELLA",
+      "GPS",
+      "OTHER"
+     ]
+    },
+    "brand": {
+     "type": "string",
+     "maxLength": 100,
+     "minLength": 0
+    },
+    "modelName": {
+     "type": "string",
+     "maxLength": 100,
+     "minLength": 0
+    },
+    "sizeLabel": {
+     "type": "string",
+     "maxLength": 30,
+     "minLength": 0
+    },
+    "description": {
+     "type": "string",
+     "maxLength": 1000,
+     "minLength": 0
+    },
+    "dailyRentalFee": {
+     "type": "number"
+    },
+    "depositAmount": {
+     "type": "number"
+    },
+    "rentable": {
+     "type": "boolean"
+    }
+   },
+   "required": [
+    "category",
+    "code",
+    "dailyRentalFee",
+    "depositAmount",
+    "name"
+   ]
+  },
+  "RentalStockTransactionRequest": {
+   "properties": {
+    "type": {
+     "type": "string",
+     "enum": [
+      "STOCK_IN",
+      "RENT_OUT",
+      "RETURN",
+      "MAINTENANCE_OUT",
+      "MAINTENANCE_IN",
+      "LOSS",
+      "ADJUSTMENT"
+     ]
+    },
+    "quantity": {
+     "type": "integer",
+     "format": "int32",
+     "maximum": 100000
+    },
+    "targetAvailable": {
+     "type": "integer",
+     "format": "int32",
+     "maximum": 100000
+    },
+    "lossFrom": {
+     "type": "string",
+     "enum": [
+      "AVAILABLE",
+      "MAINTENANCE"
+     ]
+    },
+    "reason": {
+     "type": "string",
+     "maxLength": 400,
+     "minLength": 0
+    }
+   },
+   "required": [
+    "type"
+   ]
+  },
+  "RentalStockResponse": {
+   "properties": {
+    "stockId": {
+     "type": "integer",
+     "format": "int64"
+    },
+    "rentalEquipmentId": {
+     "type": "integer",
+     "format": "int64"
+    },
+    "equipmentCode": {
+     "type": "string"
+    },
+    "equipmentName": {
+     "type": "string"
+    },
+    "category": {
+     "type": "string",
+     "enum": [
+      "CLUB",
+      "SHOES",
+      "WEAR",
+      "BAG",
+      "UMBRELLA",
+      "GPS",
+      "OTHER"
+     ]
+    },
+    "sizeLabel": {
+     "type": "string"
+    },
+    "active": {
+     "type": "boolean"
+    },
+    "rentable": {
+     "type": "boolean"
+    },
+    "golfCourseId": {
+     "type": "integer",
+     "format": "int64"
+    },
+    "totalQuantity": {
+     "type": "integer",
+     "format": "int32"
+    },
+    "availableQuantity": {
+     "type": "integer",
+     "format": "int32"
+    },
+    "rentedQuantity": {
+     "type": "integer",
+     "format": "int32"
+    },
+    "maintenanceQuantity": {
+     "type": "integer",
+     "format": "int32"
+    },
+    "updatedAt": {
+     "type": "string",
+     "format": "date-time"
+    }
+   }
+  },
+  "RentalStockTransactionResult": {
+   "properties": {
+    "stock": {
+     "$ref": "#/components/schemas/RentalStockResponse"
+    },
+    "transaction": {
+     "$ref": "#/components/schemas/RentalStockTxnResponse"
+    }
+   }
+  },
+  "RentalStockTxnResponse": {
+   "properties": {
+    "id": {
+     "type": "integer",
+     "format": "int64"
+    },
+    "rentalEquipmentId": {
+     "type": "integer",
+     "format": "int64"
+    },
+    "equipmentCode": {
+     "type": "string"
+    },
+    "equipmentName": {
+     "type": "string"
+    },
+    "golfCourseId": {
+     "type": "integer",
+     "format": "int64"
+    },
+    "type": {
+     "type": "string",
+     "enum": [
+      "STOCK_IN",
+      "RENT_OUT",
+      "RETURN",
+      "MAINTENANCE_OUT",
+      "MAINTENANCE_IN",
+      "LOSS",
+      "ADJUSTMENT"
+     ]
+    },
+    "quantity": {
+     "type": "integer",
+     "format": "int32"
+    },
+    "referenceType": {
+     "type": "string"
+    },
+    "referenceId": {
+     "type": "integer",
+     "format": "int64"
+    },
+    "reason": {
+     "type": "string"
+    },
+    "actorAdminUserId": {
+     "type": "integer",
+     "format": "int64"
+    },
+    "occurredAt": {
+     "type": "string",
+     "format": "date-time"
+    }
+   }
+  },
+  "InventoryReceiveLine": {
+   "properties": {
+    "purchaseOrderItemId": {
+     "type": "integer",
+     "format": "int64"
+    },
+    "quantity": {
+     "type": "number"
+    }
+   },
+   "required": [
+    "purchaseOrderItemId",
+    "quantity"
+   ]
+  },
+  "InventoryReceiveRequest": {
+   "properties": {
+    "lines": {
+     "type": "array",
+     "items": {
+      "$ref": "#/components/schemas/InventoryReceiveLine"
+     },
+     "maxItems": 200,
+     "minItems": 0
+    },
+    "facilityId": {
+     "type": "integer",
+     "format": "int64"
+    },
+    "memo": {
+     "type": "string",
+     "maxLength": 500,
+     "minLength": 0
+    }
+   },
+   "required": [
+    "lines"
+   ]
+  },
+  "CrmRedemptionRequest": {
+   "properties": {
+    "memberId": {
+     "type": "integer",
+     "format": "int64"
+    },
+    "reservationId": {
+     "type": "integer",
+     "format": "int64"
+    },
+    "baseAmount": {
+     "type": "number"
+    }
+   },
+   "required": [
+    "baseAmount",
+    "memberId"
+   ]
+  },
+  "CrmRedemptionResponse": {
+   "properties": {
+    "id": {
+     "type": "integer",
+     "format": "int64"
+    },
+    "promotionId": {
+     "type": "integer",
+     "format": "int64"
+    },
+    "promotionCode": {
+     "type": "string"
+    },
+    "memberId": {
+     "type": "integer",
+     "format": "int64"
+    },
+    "reservationId": {
+     "type": "integer",
+     "format": "int64"
+    },
+    "redeemedAt": {
+     "type": "string",
+     "format": "date-time"
+    },
+    "discountAmount": {
+     "type": "number"
+    }
+   }
+  },
+  "HrPayrollCreateRequest": {
+   "properties": {
+    "staffId": {
+     "type": "integer",
+     "format": "int64"
+    },
+    "payPeriod": {
+     "type": "string",
+     "format": "date"
+    },
+    "baseAmount": {
+     "type": "number",
+     "maximum": 999999999999.99
+    },
+    "overtimeAmount": {
+     "type": "number",
+     "maximum": 999999999999.99
+    },
+    "deductionAmount": {
+     "type": "number",
+     "maximum": 999999999999.99
+    },
+    "memo": {
+     "type": "string",
+     "maxLength": 500,
+     "minLength": 0
+    }
+   },
+   "required": [
+    "baseAmount",
+    "payPeriod",
+    "staffId"
+   ]
+  },
+  "HrPayrollGenerateResponse": {
+   "properties": {
+    "payPeriod": {
+     "type": "string",
+     "format": "date"
+    },
+    "createdCount": {
+     "type": "integer",
+     "format": "int32"
+    },
+    "skippedCount": {
+     "type": "integer",
+     "format": "int32"
+    },
+    "created": {
+     "type": "array",
+     "items": {
+      "$ref": "#/components/schemas/HrPayrollResponse"
+     }
+    }
+   }
+  },
+  "AccountingExpenseRejectRequest": {
+   "properties": {
+    "reason": {
+     "type": "string",
+     "maxLength": 500,
+     "minLength": 0
+    }
+   }
+  },
+  "AccountingExpensePayRequest": {
+   "properties": {
+    "paymentMethod": {
+     "type": "string",
+     "maxLength": 20,
+     "minLength": 0
+    }
+   }
+  },
+  "CrmNotificationCreateRequest": {
+   "properties": {
+    "memberId": {
+     "type": "integer",
+     "format": "int64"
+    },
+    "reservationId": {
+     "type": "integer",
+     "format": "int64"
+    },
+    "channel": {
+     "type": "string",
+     "enum": [
+      "SMS",
+      "EMAIL",
+      "PUSH",
+      "KAKAO"
+     ]
+    },
+    "templateCode": {
+     "type": "string",
+     "maxLength": 60,
+     "minLength": 0
+    },
+    "destination": {
+     "type": "string",
+     "maxLength": 255,
+     "minLength": 0
+    },
+    "message": {
+     "type": "string",
+     "maxLength": 4000,
+     "minLength": 0
+    },
+    "scheduledAt": {
+     "type": "string",
+     "format": "date-time"
+    }
+   },
+   "required": [
+    "channel",
+    "destination",
+    "message"
+   ]
+  },
+  "CrmNotificationResponse": {
+   "properties": {
+    "id": {
+     "type": "integer",
+     "format": "int64"
+    },
+    "memberId": {
+     "type": "integer",
+     "format": "int64"
+    },
+    "reservationId": {
+     "type": "integer",
+     "format": "int64"
+    },
+    "channel": {
+     "type": "string",
+     "enum": [
+      "SMS",
+      "EMAIL",
+      "PUSH",
+      "KAKAO"
+     ]
+    },
+    "templateCode": {
+     "type": "string"
+    },
+    "destination": {
+     "type": "string"
+    },
+    "message": {
+     "type": "string"
+    },
+    "status": {
+     "type": "string",
+     "enum": [
+      "QUEUED",
+      "SENT",
+      "FAILED",
+      "CANCELLED"
+     ]
+    },
+    "scheduledAt": {
+     "type": "string",
+     "format": "date-time"
+    },
+    "sentAt": {
+     "type": "string",
+     "format": "date-time"
+    },
+    "providerMessageId": {
+     "type": "string"
+    },
+    "errorMessage": {
+     "type": "string"
+    }
+   }
+  },
+  "CrmRetryRequest": {
+   "properties": {
+    "scheduledAt": {
+     "type": "string",
+     "format": "date-time"
+    }
+   }
+  },
+  "CrmMarkSentRequest": {
+   "properties": {
+    "providerMessageId": {
+     "type": "string",
+     "maxLength": 150,
+     "minLength": 0
+    }
+   }
+  },
+  "CrmMarkFailedRequest": {
+   "properties": {
+    "errorMessage": {
+     "type": "string",
+     "maxLength": 1000,
+     "minLength": 0
+    },
+    "providerMessageId": {
+     "type": "string",
+     "maxLength": 150,
+     "minLength": 0
+    }
+   },
+   "required": [
+    "errorMessage"
+   ]
+  },
+  "MemberRestrictionRequest": {
+   "properties": {
+    "restrictionType": {
+     "type": "string",
+     "maxLength": 30,
+     "minLength": 0
+    },
+    "startsAt": {
+     "type": "string",
+     "format": "date-time"
+    },
+    "endsAt": {
+     "type": "string",
+     "format": "date-time"
+    },
+    "reason": {
+     "type": "string",
+     "maxLength": 1000,
+     "minLength": 0
+    }
+   },
+   "required": [
+    "reason",
+    "restrictionType"
+   ]
+  },
+  "MemberRestrictionResponse": {
+   "properties": {
+    "id": {
+     "type": "integer",
+     "format": "int64"
+    },
+    "memberId": {
+     "type": "integer",
+     "format": "int64"
+    },
+    "restrictionType": {
+     "type": "string"
+    },
+    "startsAt": {
+     "type": "string",
+     "format": "date-time"
+    },
+    "endsAt": {
+     "type": "string",
+     "format": "date-time"
+    },
+    "reason": {
+     "type": "string"
+    },
+    "active": {
+     "type": "boolean"
+    },
+    "createdBy": {
+     "type": "integer",
+     "format": "int64"
+    },
+    "createdAt": {
+     "type": "string",
+     "format": "date-time"
+    }
+   }
+  },
+  "LodgingRoomCreateRequest": {
+   "properties": {
+    "roomTypeId": {
+     "type": "integer",
+     "format": "int64"
+    },
+    "roomCode": {
+     "type": "string",
+     "maxLength": 40,
+     "minLength": 0
+    },
+    "roomName": {
+     "type": "string",
+     "maxLength": 100,
+     "minLength": 0
+    }
+   },
+   "required": [
+    "roomCode",
+    "roomTypeId"
+   ]
+  },
+  "LodgingRoomTypeCreateRequest": {
+   "properties": {
+    "golfCourseId": {
+     "type": "integer",
+     "format": "int64"
+    },
+    "roomTypeCode": {
+     "type": "string",
+     "maxLength": 30,
+     "minLength": 0,
+     "pattern": "^\\s*[A-Za-z0-9_-]+\\s*$"
+    },
+    "roomTypeName": {
+     "type": "string",
+     "maxLength": 100,
+     "minLength": 0
+    },
+    "capacity": {
+     "type": "integer",
+     "format": "int32",
+     "maximum": 100,
+     "minimum": 1
+    },
+    "dayUseHours": {
+     "type": "integer",
+     "format": "int32",
+     "maximum": 24,
+     "minimum": 1
+    },
+    "dayUseBaseFee": {
+     "type": "number"
+    },
+    "overnightBaseFee": {
+     "type": "number"
+    }
+   },
+   "required": [
+    "golfCourseId",
+    "roomTypeCode",
+    "roomTypeName"
+   ]
+  },
+  "LodgingBookingCreateRequest": {
+   "properties": {
+    "lodgingRoomId": {
+     "type": "integer",
+     "format": "int64"
+    },
+    "bookingType": {
+     "type": "string",
+     "enum": [
+      "DAY_USE",
+      "OVERNIGHT"
+     ]
+    },
+    "date": {
+     "type": "string",
+     "format": "date"
+    },
+    "checkInTime": {
+     "type": "string"
+    },
+    "dayUseHours": {
+     "type": "integer",
+     "format": "int32",
+     "maximum": 24,
+     "minimum": 1
+    },
+    "nights": {
+     "type": "integer",
+     "format": "int32",
+     "maximum": 14,
+     "minimum": 1
+    },
+    "memberId": {
+     "type": "integer",
+     "format": "int64"
+    },
+    "guestName": {
+     "type": "string",
+     "maxLength": 100,
+     "minLength": 0
+    },
+    "guestPhone": {
+     "type": "string",
+     "maxLength": 30,
+     "minLength": 0
+    },
+    "guestCount": {
+     "type": "integer",
+     "format": "int32",
+     "minimum": 1
+    },
+    "discountAmount": {
+     "type": "number"
+    },
+    "specialRequest": {
+     "type": "string",
+     "maxLength": 1000,
+     "minLength": 0
+    },
+    "tentative": {
+     "type": "boolean"
+    }
+   },
+   "required": [
+    "bookingType",
+    "date",
+    "lodgingRoomId"
+   ]
+  },
+  "LodgingBookingCreateResponse": {
+   "properties": {
+    "count": {
+     "type": "integer",
+     "format": "int32"
+    },
+    "totalAmount": {
+     "type": "number"
+    },
+    "bookings": {
+     "type": "array",
+     "items": {
+      "$ref": "#/components/schemas/LodgingBookingResponse"
+     }
+    }
+   }
+  },
+  "LodgingCancelRequest": {
+   "properties": {
+    "reason": {
+     "type": "string",
+     "maxLength": 500,
+     "minLength": 0
+    }
+   }
+  },
+  "AccountingVoidRequest": {
+   "properties": {
+    "reason": {
+     "type": "string",
+     "maxLength": 500,
+     "minLength": 0
+    }
+   }
+  },
+  "InventoryTransactionRequest": {
+   "properties": {
+    "inventoryItemId": {
+     "type": "integer",
+     "format": "int64"
+    },
+    "facilityId": {
+     "type": "integer",
+     "format": "int64"
+    },
+    "type": {
+     "type": "string",
+     "enum": [
+      "RECEIPT",
+      "ISSUE",
+      "ADJUSTMENT",
+      "RETURN"
+     ]
+    },
+    "direction": {
+     "type": "string",
+     "enum": [
+      "INCREASE",
+      "DECREASE"
+     ]
+    },
+    "quantity": {
+     "type": "number"
+    },
+    "unitCost": {
+     "type": "number"
+    },
+    "referenceNo": {
+     "type": "string",
+     "maxLength": 60,
+     "minLength": 0
+    },
+    "occurredAt": {
+     "type": "string",
+     "format": "date-time"
+    },
+    "memo": {
+     "type": "string",
+     "maxLength": 500,
+     "minLength": 0
+    }
+   },
+   "required": [
+    "inventoryItemId",
+    "quantity",
+    "type"
+   ]
+  },
+  "InventoryTransactionResponse": {
+   "properties": {
+    "id": {
+     "type": "integer",
+     "format": "int64"
+    },
+    "inventoryItemId": {
+     "type": "integer",
+     "format": "int64"
+    },
+    "itemCode": {
+     "type": "string"
+    },
+    "itemName": {
+     "type": "string"
+    },
+    "facilityId": {
+     "type": "integer",
+     "format": "int64"
+    },
+    "type": {
+     "type": "string",
+     "enum": [
+      "RECEIPT",
+      "ISSUE",
+      "ADJUSTMENT",
+      "RETURN"
+     ]
+    },
+    "quantity": {
+     "type": "number"
+    },
+    "signedQuantity": {
+     "type": "number"
+    },
+    "adjustment": {
+     "type": "boolean"
+    },
+    "unitCost": {
+     "type": "number"
+    },
+    "referenceNo": {
+     "type": "string"
+    },
+    "occurredAt": {
+     "type": "string",
+     "format": "date-time"
+    },
+    "actorAdminUserId": {
+     "type": "integer",
+     "format": "int64"
+    },
+    "memo": {
+     "type": "string"
+    }
+   }
+  },
+  "CourseClosureRequest": {
+   "properties": {
+    "closureStart": {
+     "type": "string",
+     "format": "date-time"
+    },
+    "closureEnd": {
+     "type": "string",
+     "format": "date-time"
+    },
+    "closureType": {
+     "type": "string",
+     "maxLength": 20,
+     "minLength": 0
+    },
+    "reason": {
+     "type": "string",
+     "maxLength": 500,
+     "minLength": 0
+    }
+   },
+   "required": [
+    "closureEnd",
+    "closureStart",
+    "reason"
+   ]
+  },
+  "CourseClosureResponse": {
+   "properties": {
+    "id": {
+     "type": "integer",
+     "format": "int64"
+    },
+    "golfCourseId": {
+     "type": "integer",
+     "format": "int64"
+    },
+    "closureStart": {
+     "type": "string",
+     "format": "date-time"
+    },
+    "closureEnd": {
+     "type": "string",
+     "format": "date-time"
+    },
+    "closureType": {
+     "type": "string"
+    },
+    "reason": {
+     "type": "string"
+    },
+    "active": {
+     "type": "boolean"
+    },
+    "activeReservationCount": {
+     "type": "integer",
+     "format": "int32"
+    }
+   }
+  },
+  "FileResponse": {
+   "properties": {
+    "id": {
+     "type": "integer",
+     "format": "int64"
+    },
+    "originalFilename": {
+     "type": "string"
+    },
+    "storedFilename": {
+     "type": "string"
+    },
+    "fileExtension": {
+     "type": "string"
+    },
+    "mimeType": {
+     "type": "string"
+    },
+    "fileCategory": {
+     "type": "string",
+     "enum": [
+      "IMAGE",
+      "DOCUMENT",
+      "OTHER"
+     ]
+    },
+    "fileSizeBytes": {
+     "type": "integer",
+     "format": "int64"
+    },
+    "checksumSha256": {
+     "type": "string"
+    },
+    "imageWidth": {
+     "type": "integer",
+     "format": "int32"
+    },
+    "imageHeight": {
+     "type": "integer",
+     "format": "int32"
+    },
+    "uploadStatus": {
+     "type": "string",
+     "enum": [
+      "ACTIVE",
+      "QUARANTINED",
+      "DELETED"
+     ]
+    },
+    "storageProvider": {
+     "type": "string"
+    },
+    "uploadedByMemberId": {
+     "type": "integer",
+     "format": "int64"
+    },
+    "uploadedByAdminUserId": {
+     "type": "integer",
+     "format": "int64"
+    },
+    "uploadedAt": {
+     "type": "string",
+     "format": "date-time"
+    },
+    "deletedAt": {
+     "type": "string",
+     "format": "date-time"
+    },
+    "downloadUrl": {
+     "type": "string"
+    }
+   }
+  },
+  "FacilityUnitCreateRequest": {
+   "properties": {
+    "facilityId": {
+     "type": "integer",
+     "format": "int64"
+    },
+    "facilityRoomTypeId": {
+     "type": "integer",
+     "format": "int64"
+    },
+    "unitCode": {
+     "type": "string",
+     "maxLength": 40,
+     "minLength": 0
+    },
+    "unitName": {
+     "type": "string",
+     "maxLength": 150,
+     "minLength": 0
+    },
+    "capacity": {
+     "type": "integer",
+     "format": "int32"
+    }
+   },
+   "required": [
+    "facilityId",
+    "facilityRoomTypeId",
+    "unitCode",
+    "unitName"
+   ]
+  },
+  "FacilityRoomTypeCreateRequest": {
+   "properties": {
+    "facilityId": {
+     "type": "integer",
+     "format": "int64"
+    },
+    "roomTypeCode": {
+     "type": "string",
+     "maxLength": 40,
+     "minLength": 0
+    },
+    "roomTypeName": {
+     "type": "string",
+     "maxLength": 100,
+     "minLength": 0
+    },
+    "defaultCapacity": {
+     "type": "integer",
+     "format": "int32"
+    },
+    "hourlyBaseRate": {
+     "type": "number"
+    },
+    "active": {
+     "type": "boolean"
+    }
+   },
+   "required": [
+    "facilityId",
+    "hourlyBaseRate",
+    "roomTypeCode",
+    "roomTypeName"
+   ]
+  },
+  "FacilityBookingCreateRequest": {
+   "properties": {
+    "facilityUnitId": {
+     "type": "integer",
+     "format": "int64"
+    },
+    "memberId": {
+     "type": "integer",
+     "format": "int64"
+    },
+    "guestName": {
+     "type": "string",
+     "maxLength": 100,
+     "minLength": 0
+    },
+    "guestPhone": {
+     "type": "string",
+     "maxLength": 30,
+     "minLength": 0
+    },
+    "startAt": {
+     "type": "string",
+     "format": "date-time"
+    },
+    "endAt": {
+     "type": "string",
+     "format": "date-time"
+    },
+    "guestCount": {
+     "type": "integer",
+     "format": "int32"
+    },
+    "discountAmount": {
+     "type": "number"
+    },
+    "specialRequest": {
+     "type": "string",
+     "maxLength": 1000,
+     "minLength": 0
+    },
+    "tentative": {
+     "type": "boolean"
+    }
+   },
+   "required": [
+    "endAt",
+    "facilityUnitId",
+    "startAt"
+   ]
+  },
+  "FacilityReasonRequest": {
+   "properties": {
+    "reason": {
+     "type": "string",
+     "maxLength": 500,
+     "minLength": 0
+    }
+   }
+  },
+  "FacilityCreateRequest": {
+   "properties": {
+    "golfCourseId": {
+     "type": "integer",
+     "format": "int64"
+    },
+    "code": {
+     "type": "string",
+     "maxLength": 30,
+     "minLength": 0
+    },
+    "name": {
+     "type": "string",
+     "maxLength": 150,
+     "minLength": 0
+    },
+    "type": {
+     "type": "string",
+     "enum": [
+      "MEETING_ROOM",
+      "BANQUET_HALL"
+     ]
+    },
+    "active": {
+     "type": "boolean"
+    }
+   },
+   "required": [
+    "code",
+    "golfCourseId",
+    "name",
+    "type"
+   ]
+  },
+  "EquipmentMaintenanceCompleteRequest": {
+   "properties": {
+    "cost": {
+     "type": "number",
+     "maximum": 999999999999.99
+    },
+    "vendorName": {
+     "type": "string",
+     "maxLength": 150,
+     "minLength": 0
+    }
+   }
+  },
+  "BillingSettlementReopenRequest": {
+   "properties": {
+    "reason": {
+     "type": "string",
+     "maxLength": 500,
+     "minLength": 0
+    }
+   },
+   "required": [
+    "reason"
+   ]
+  },
+  "BillingSettlementItemResponse": {
+   "properties": {
+    "itemType": {
+     "type": "string",
+     "enum": [
+      "CHARGE",
+      "PAYMENT"
+     ]
+    },
+    "itemCode": {
+     "type": "string"
+    },
+    "itemCount": {
+     "type": "integer",
+     "format": "int32"
+    },
+    "amount": {
+     "type": "number"
+    }
+   }
+  },
+  "BillingSettlementResponse": {
+   "properties": {
+    "id": {
+     "type": "integer",
+     "format": "int64"
+    },
+    "golfCourseId": {
+     "type": "integer",
+     "format": "int64"
+    },
+    "businessDate": {
+     "type": "string",
+     "format": "date"
+    },
+    "status": {
+     "type": "string",
+     "enum": [
+      "OPEN",
+      "CLOSED"
+     ]
+    },
+    "roundCount": {
+     "type": "integer",
+     "format": "int32"
+    },
+    "playerCount": {
+     "type": "integer",
+     "format": "int32"
+    },
+    "chargeTotal": {
+     "type": "number"
+    },
+    "discountTotal": {
+     "type": "number"
+    },
+    "paymentTotal": {
+     "type": "number"
+    },
+    "unpaidTotal": {
+     "type": "number"
+    },
+    "closedAt": {
+     "type": "string",
+     "format": "date-time"
+    },
+    "closedBy": {
+     "type": "integer",
+     "format": "int64"
+    },
+    "memo": {
+     "type": "string"
+    },
+    "activeRoundCount": {
+     "type": "integer",
+     "format": "int32"
+    },
+    "chargeItems": {
+     "type": "array",
+     "items": {
+      "$ref": "#/components/schemas/BillingSettlementItemResponse"
+     }
+    },
+    "paymentItems": {
+     "type": "array",
+     "items": {
+      "$ref": "#/components/schemas/BillingSettlementItemResponse"
+     }
+    },
+    "createdAt": {
+     "type": "string",
+     "format": "date-time"
+    },
+    "updatedAt": {
+     "type": "string",
+     "format": "date-time"
+    }
+   }
+  },
+  "BillingSettlementCloseRequest": {
+   "properties": {
+    "memo": {
+     "type": "string",
+     "maxLength": 500,
+     "minLength": 0
+    }
+   }
+  },
+  "BillingSettlementCalculateRequest": {
+   "properties": {
+    "golfCourseId": {
+     "type": "integer",
+     "format": "int64"
+    },
+    "businessDate": {
+     "type": "string",
+     "format": "date"
+    },
+    "memo": {
+     "type": "string",
+     "maxLength": 500,
+     "minLength": 0
+    }
+   },
+   "required": [
+    "businessDate",
+    "golfCourseId"
+   ]
+  },
+  "CourseCreateRequest": {
+   "properties": {
+    "golfCourseId": {
+     "type": "integer",
+     "format": "int64"
+    },
+    "courseCode": {
+     "type": "string",
+     "maxLength": 20,
+     "minLength": 0
+    },
+    "courseName": {
+     "type": "string",
+     "maxLength": 100,
+     "minLength": 0
+    },
+    "holeCount": {
+     "type": "integer",
+     "format": "int32",
+     "maximum": 18,
+     "minimum": 1
+    },
+    "sortOrder": {
+     "type": "integer",
+     "format": "int32",
+     "maximum": 999,
+     "minimum": 0
+    }
+   },
+   "required": [
+    "courseCode",
+    "courseName",
+    "golfCourseId"
+   ]
+  },
+  "ResourceCartCreateRequest": {
+   "properties": {
+    "golfCourseId": {
+     "type": "integer",
+     "format": "int64"
+    },
+    "cartNo": {
+     "type": "string",
+     "maxLength": 20,
+     "minLength": 0
+    },
+    "seatCount": {
+     "type": "integer",
+     "format": "int32",
+     "maximum": 10,
+     "minimum": 1
+    },
+    "purchaseDate": {
+     "type": "string",
+     "format": "date"
+    },
+    "memo": {
+     "type": "string",
+     "maxLength": 500,
+     "minLength": 0
+    }
+   },
+   "required": [
+    "cartNo",
+    "golfCourseId"
+   ]
+  },
+  "ResourceCaddieCreateRequest": {
+   "properties": {
+    "golfCourseId": {
+     "type": "integer",
+     "format": "int64"
+    },
+    "caddieNo": {
+     "type": "string",
+     "maxLength": 20,
+     "minLength": 0
+    },
+    "name": {
+     "type": "string",
+     "maxLength": 100,
+     "minLength": 0
+    },
+    "phone": {
+     "type": "string",
+     "maxLength": 30,
+     "minLength": 0
+    },
+    "grade": {
+     "type": "string",
+     "maxLength": 10,
+     "minLength": 0
+    },
+    "hiredOn": {
+     "type": "string",
+     "format": "date"
+    },
+    "memo": {
+     "type": "string",
+     "maxLength": 500,
+     "minLength": 0
+    }
+   },
+   "required": [
+    "caddieNo",
+    "golfCourseId",
+    "name"
+   ]
+  },
+  "BoardCreateRequest": {
+   "properties": {
+    "type": {
+     "type": "string",
+     "enum": [
+      "NOTICE",
+      "EVENT",
+      "FAQ",
+      "INQUIRY"
+     ]
+    },
+    "title": {
+     "type": "string",
+     "maxLength": 300,
+     "minLength": 0
+    },
+    "content": {
+     "type": "string",
+     "minLength": 1
+    },
+    "visibility": {
+     "type": "string",
+     "enum": [
+      "PUBLIC",
+      "PRIVATE",
+      "ADMIN_ONLY"
+     ]
+    },
+    "postStatus": {
+     "type": "string",
+     "enum": [
+      "DRAFT",
+      "PUBLISHED",
+      "HIDDEN",
+      "CLOSED"
+     ]
+    },
+    "pinned": {
+     "type": "boolean"
+    },
+    "displayOrder": {
+     "type": "integer",
+     "format": "int32"
+    },
+    "publishStartAt": {
+     "type": "string",
+     "format": "date-time"
+    },
+    "publishEndAt": {
+     "type": "string",
+     "format": "date-time"
+    },
+    "eventStartAt": {
+     "type": "string",
+     "format": "date-time"
+    },
+    "eventEndAt": {
+     "type": "string",
+     "format": "date-time"
+    },
+    "inquiryCategory": {
+     "type": "string",
+     "maxLength": 40,
+     "minLength": 0
+    },
+    "memberId": {
+     "type": "integer",
+     "format": "int64"
+    },
+    "guestName": {
+     "type": "string",
+     "maxLength": 100,
+     "minLength": 0
+    },
+    "guestPhone": {
+     "type": "string",
+     "maxLength": 30,
+     "minLength": 0
+    },
+    "guestEmail": {
+     "type": "string",
+     "format": "email",
+     "maxLength": 255,
+     "minLength": 0
+    },
+    "reservationId": {
+     "type": "integer",
+     "format": "int64"
+    },
+    "answerContent": {
+     "type": "string"
+    },
+    "files": {
+     "type": "array",
+     "items": {
+      "$ref": "#/components/schemas/BoardAttachmentRequest"
+     },
+     "maxItems": 30,
+     "minItems": 0
+    }
+   },
+   "required": [
+    "content",
+    "title",
+    "type"
+   ]
+  },
+  "BoardAnswerRequest": {
+   "properties": {
+    "answerContent": {
+     "type": "string",
+     "minLength": 1
+    }
+   },
+   "required": [
+    "answerContent"
+   ]
+  },
+  "SystemRefreshRequest": {
+   "properties": {
+    "refreshToken": {
+     "type": "string",
+     "minLength": 1
+    }
+   },
+   "required": [
+    "refreshToken"
+   ]
+  },
+  "SystemMe": {
+   "properties": {
+    "id": {
+     "type": "integer",
+     "format": "int64"
+    },
+    "username": {
+     "type": "string"
+    },
+    "displayName": {
+     "type": "string"
+    },
+    "role": {
+     "type": "string"
+    },
+    "admin": {
+     "type": "boolean"
+    },
+    "permissions": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     },
+     "uniqueItems": true
+    }
+   }
+  },
+  "SystemTokenResponse": {
+   "properties": {
+    "tokenType": {
+     "type": "string"
+    },
+    "accessToken": {
+     "type": "string"
+    },
+    "accessTokenExpiresIn": {
+     "type": "integer",
+     "format": "int64"
+    },
+    "refreshToken": {
+     "type": "string"
+    },
+    "refreshTokenExpiresIn": {
+     "type": "integer",
+     "format": "int64"
+    },
+    "user": {
+     "$ref": "#/components/schemas/SystemMe"
+    }
+   }
+  },
+  "SystemChangePasswordRequest": {
+   "properties": {
+    "currentPassword": {
+     "type": "string",
+     "minLength": 1
+    },
+    "newPassword": {
+     "type": "string",
+     "maxLength": 100,
+     "minLength": 8
+    }
+   },
+   "required": [
+    "currentPassword",
+    "newPassword"
+   ]
+  },
+  "SystemLoginRequest": {
+   "properties": {
+    "username": {
+     "type": "string",
+     "minLength": 1
+    },
+    "password": {
+     "type": "string",
+     "minLength": 1
+    }
+   },
+   "required": [
+    "password",
+    "username"
+   ]
+  },
+  "SystemAdminUserCreateRequest": {
+   "properties": {
+    "username": {
+     "type": "string",
+     "maxLength": 60,
+     "minLength": 0,
+     "pattern": "^[A-Za-z0-9._-]+$"
+    },
+    "password": {
+     "type": "string",
+     "maxLength": 100,
+     "minLength": 8
+    },
+    "displayName": {
+     "type": "string",
+     "maxLength": 80,
+     "minLength": 0
+    },
+    "role": {
+     "type": "string",
+     "minLength": 1
+    },
+    "email": {
+     "type": "string",
+     "format": "email",
+     "maxLength": 255,
+     "minLength": 0
+    },
+    "phone": {
+     "type": "string",
+     "maxLength": 30,
+     "minLength": 0
+    },
+    "department": {
+     "type": "string",
+     "maxLength": 50,
+     "minLength": 0
+    },
+    "roleIds": {
+     "type": "array",
+     "items": {
+      "type": "integer",
+      "format": "int64"
+     }
+    }
+   },
+   "required": [
+    "displayName",
+    "password",
+    "role",
+    "username"
+   ]
+  },
+  "SystemResetPasswordRequest": {
+   "properties": {
+    "newPassword": {
+     "type": "string",
+     "maxLength": 100,
+     "minLength": 8
+    }
+   },
+   "required": [
+    "newPassword"
+   ]
+  },
+  "StoreMenuAvailabilityRequest": {
+   "properties": {
+    "available": {
+     "type": "boolean"
+    }
+   },
+   "required": [
+    "available"
+   ]
+  },
+  "StoreMenuCategoryActiveRequest": {
+   "properties": {
+    "active": {
+     "type": "boolean"
+    }
+   },
+   "required": [
+    "active"
+   ]
+  },
+  "StoreStatusRequest": {
+   "properties": {
+    "status": {
+     "type": "string",
+     "enum": [
+      "ACTIVE",
+      "INACTIVE",
+      "SUSPENDED",
+      "CLOSED"
+     ]
+    },
+    "reason": {
+     "type": "string",
+     "maxLength": 500,
+     "minLength": 0
+    }
+   },
+   "required": [
+    "status"
+   ]
+  },
+  "TeeTimeStatusRequest": {
+   "properties": {
+    "status": {
+     "type": "string",
+     "enum": [
+      "OPEN",
+      "BOOKED",
+      "BLOCKED",
+      "CLOSED"
+     ]
+    }
+   },
+   "required": [
+    "status"
+   ]
+  },
+  "StoreOrderStatusRequest": {
+   "properties": {
+    "status": {
+     "type": "string",
+     "enum": [
+      "PLACED",
+      "ACCEPTED",
+      "PREPARING",
+      "READY",
+      "COMPLETED",
+      "CANCELLED"
+     ]
+    }
+   },
+   "required": [
+    "status"
+   ]
+  },
+  "StoreOrderItemStatusRequest": {
+   "properties": {
+    "status": {
+     "type": "string",
+     "enum": [
+      "ORDERED",
+      "PREPARING",
+      "READY",
+      "SERVED",
+      "CANCELLED"
+     ]
+    }
+   },
+   "required": [
+    "status"
+   ]
+  },
+  "StoreActiveRequest": {
+   "properties": {
+    "active": {
+     "type": "boolean"
+    }
+   },
+   "required": [
+    "active"
+   ]
+  },
+  "HrStaffStatusRequest": {
+   "properties": {
+    "status": {
+     "type": "string",
+     "enum": [
+      "ACTIVE",
+      "ON_LEAVE",
+      "RESIGNED"
+     ]
+    }
+   },
+   "required": [
+    "status"
+   ]
+  },
+  "ReservationMemoRequest": {
+   "properties": {
+    "memo": {
+     "type": "string",
+     "maxLength": 500,
+     "minLength": 0
+    }
+   }
+  },
+  "RentalItemFeeRequest": {
+   "properties": {
+    "dailyRentalFee": {
+     "type": "number"
+    },
+    "rentalDays": {
+     "type": "integer",
+     "format": "int32",
+     "maximum": 365
+    },
+    "damageFee": {
+     "type": "number"
+    },
+    "reason": {
+     "type": "string",
+     "maxLength": 500,
+     "minLength": 0
+    }
+   }
+  },
+  "RentalEquipmentFlagsRequest": {
+   "properties": {
+    "active": {
+     "type": "boolean"
+    },
+    "rentable": {
+     "type": "boolean"
+    }
+   },
+   "required": [
+    "active",
+    "rentable"
+   ]
+  },
+  "CrmActiveRequest": {
+   "properties": {
+    "active": {
+     "type": "boolean"
+    }
+   },
+   "required": [
+    "active"
+   ]
+  },
+  "MemberStatusRequest": {
+   "properties": {
+    "status": {
+     "type": "string",
+     "enum": [
+      "ACTIVE",
+      "SUSPENDED",
+      "WITHDRAWN"
+     ]
+    },
+    "reason": {
+     "type": "string",
+     "maxLength": 500,
+     "minLength": 0
+    }
+   },
+   "required": [
+    "status"
+   ]
+  },
+  "LodgingRoomStatusRequest": {
+   "properties": {
+    "status": {
+     "type": "string",
+     "enum": [
+      "AVAILABLE",
+      "CLEANING",
+      "MAINTENANCE",
+      "CLOSED"
+     ]
+    }
+   },
+   "required": [
+    "status"
+   ]
+  },
+  "LodgingPaymentStatusRequest": {
+   "properties": {
+    "paymentStatus": {
+     "type": "string",
+     "enum": [
+      "UNPAID",
+      "PARTIAL",
+      "PAID",
+      "REFUNDED"
+     ]
+    },
+    "memo": {
+     "type": "string",
+     "maxLength": 500,
+     "minLength": 0
+    }
+   },
+   "required": [
+    "paymentStatus"
+   ]
+  },
+  "InventoryActiveRequest": {
+   "properties": {
+    "active": {
+     "type": "boolean"
+    }
+   },
+   "required": [
+    "active"
+   ]
+  },
+  "CourseGolfCourseStatusRequest": {
+   "properties": {
+    "status": {
+     "type": "string",
+     "enum": [
+      "OPEN",
+      "CLOSED"
+     ]
+    },
+    "active": {
+     "type": "boolean"
+    }
+   },
+   "required": [
+    "status"
+   ]
+  },
+  "FacilityUnitStatusRequest": {
+   "properties": {
+    "status": {
+     "type": "string",
+     "enum": [
+      "AVAILABLE",
+      "MAINTENANCE",
+      "CLOSED"
+     ]
+    },
+    "reason": {
+     "type": "string",
+     "maxLength": 500,
+     "minLength": 0
+    }
+   },
+   "required": [
+    "status"
+   ]
+  },
+  "FacilityUnitStatusResponse": {
+   "properties": {
+    "unit": {
+     "$ref": "#/components/schemas/FacilityUnitResponse"
+    },
+    "upcomingBookingCount": {
+     "type": "integer",
+     "format": "int64"
+    },
+    "warning": {
+     "type": "string"
+    }
+   }
+  },
+  "FacilityActiveRequest": {
+   "properties": {
+    "active": {
+     "type": "boolean"
+    },
+    "reason": {
+     "type": "string",
+     "maxLength": 500,
+     "minLength": 0
+    }
+   },
+   "required": [
+    "active"
+   ]
+  },
+  "FacilityPaymentStatusRequest": {
+   "properties": {
+    "paymentStatus": {
+     "type": "string",
+     "enum": [
+      "UNPAID",
+      "PARTIAL",
+      "PAID",
+      "REFUNDED"
+     ]
+    },
+    "memo": {
+     "type": "string",
+     "maxLength": 500,
+     "minLength": 0
+    }
+   },
+   "required": [
+    "paymentStatus"
+   ]
+  },
+  "EquipmentStatusRequest": {
+   "properties": {
+    "status": {
+     "type": "string",
+     "enum": [
+      "AVAILABLE",
+      "IN_USE",
+      "MAINTENANCE",
+      "RETIRED"
+     ]
+    }
+   },
+   "required": [
+    "status"
+   ]
+  },
+  "CourseStatusRequest": {
+   "properties": {
+    "status": {
+     "type": "string",
+     "enum": [
+      "OPEN",
+      "MAINTENANCE",
+      "CLOSED"
+     ]
+    },
+    "active": {
+     "type": "boolean"
+    }
+   },
+   "required": [
+    "status"
+   ]
+  },
+  "ResourceCartStatusRequest": {
+   "properties": {
+    "status": {
+     "type": "string",
+     "enum": [
+      "ACTIVE",
+      "MAINTENANCE",
+      "RETIRED"
+     ]
+    }
+   },
+   "required": [
+    "status"
+   ]
+  },
+  "ResourceCaddieStatusRequest": {
+   "properties": {
+    "status": {
+     "type": "string",
+     "enum": [
+      "ACTIVE",
+      "ON_LEAVE",
+      "RETIRED"
+     ]
+    }
+   },
+   "required": [
+    "status"
+   ]
+  },
+  "BoardPostStatusRequest": {
+   "properties": {
+    "status": {
+     "type": "string",
+     "enum": [
+      "DRAFT",
+      "PUBLISHED",
+      "HIDDEN",
+      "CLOSED"
+     ]
+    }
+   },
+   "required": [
+    "status"
+   ]
+  },
+  "BoardInquiryStatusRequest": {
+   "properties": {
+    "status": {
+     "type": "string",
+     "enum": [
+      "RECEIVED",
+      "IN_PROGRESS",
+      "ANSWERED",
+      "CLOSED"
+     ]
+    }
+   },
+   "required": [
+    "status"
+   ]
+  },
+  "SystemActiveRequest": {
+   "properties": {
+    "active": {
+     "type": "boolean"
+    }
+   },
+   "required": [
+    "active"
+   ]
+  },
+  "PageResultStoreTenantStoreResponse": {
+   "properties": {
+    "items": {
+     "type": "array",
+     "items": {
+      "$ref": "#/components/schemas/StoreTenantStoreResponse"
+     }
+    },
+    "page": {
+     "type": "integer",
+     "format": "int32"
+    },
+    "size": {
+     "type": "integer",
+     "format": "int32"
+    },
+    "total": {
+     "type": "integer",
+     "format": "int64"
+    }
+   }
+  },
+  "StoreMenuBoardCategory": {
+   "properties": {
+    "categoryId": {
+     "type": "integer",
+     "format": "int64"
+    },
+    "categoryName": {
+     "type": "string"
+    },
+    "items": {
+     "type": "array",
+     "items": {
+      "$ref": "#/components/schemas/StoreMenuBoardItem"
+     }
+    }
+   }
+  },
+  "StoreMenuBoardItem": {
+   "properties": {
+    "id": {
+     "type": "integer",
+     "format": "int64"
+    },
+    "menuCode": {
+     "type": "string"
+    },
+    "menuName": {
+     "type": "string"
+    },
+    "description": {
+     "type": "string"
+    },
+    "salePrice": {
+     "type": "number"
+    },
+    "menuImageFileId": {
+     "type": "integer",
+     "format": "int64"
+    }
+   }
+  },
+  "StoreMenuBoardResponse": {
+   "properties": {
+    "storeId": {
+     "type": "integer",
+     "format": "int64"
+    },
+    "storeName": {
+     "type": "string"
+    },
+    "storeStatus": {
+     "type": "string",
+     "enum": [
+      "ACTIVE",
+      "INACTIVE",
+      "SUSPENDED",
+      "CLOSED"
+     ]
+    },
+    "orderable": {
+     "type": "boolean"
+    },
+    "categories": {
+     "type": "array",
+     "items": {
+      "$ref": "#/components/schemas/StoreMenuBoardCategory"
+     }
+    }
+   }
+  },
+  "TeeTimeBoard": {
+   "properties": {
+    "golfCourseId": {
+     "type": "integer",
+     "format": "int64"
+    },
+    "from": {
+     "type": "string",
+     "format": "date"
+    },
+    "to": {
+     "type": "string",
+     "format": "date"
+    },
+    "total": {
+     "type": "integer",
+     "format": "int32"
+    },
+    "open": {
+     "type": "integer",
+     "format": "int32"
+    },
+    "booked": {
+     "type": "integer",
+     "format": "int32"
+    },
+    "blocked": {
+     "type": "integer",
+     "format": "int32"
+    },
+    "closed": {
+     "type": "integer",
+     "format": "int32"
+    },
+    "items": {
+     "type": "array",
+     "items": {
+      "$ref": "#/components/schemas/TeeTimeResponse"
+     }
+    }
+   }
+  },
+  "PageResultStoreOrderRow": {
+   "properties": {
+    "items": {
+     "type": "array",
+     "items": {
+      "$ref": "#/components/schemas/StoreOrderRow"
+     }
+    },
+    "page": {
+     "type": "integer",
+     "format": "int32"
+    },
+    "size": {
+     "type": "integer",
+     "format": "int32"
+    },
+    "total": {
+     "type": "integer",
+     "format": "int64"
+    }
+   }
+  },
+  "StoreOrderRow": {
+   "properties": {
+    "id": {
+     "type": "integer",
+     "format": "int64"
+    },
+    "orderNo": {
+     "type": "string"
+    },
+    "storeId": {
+     "type": "integer",
+     "format": "int64"
+    },
+    "storeName": {
+     "type": "string"
+    },
+    "memberId": {
+     "type": "integer",
+     "format": "int64"
+    },
+    "roundId": {
+     "type": "integer",
+     "format": "int64"
+    },
+    "customerName": {
+     "type": "string"
+    },
+    "customerPhone": {
+     "type": "string"
+    },
+    "orderType": {
+     "type": "string",
+     "enum": [
+      "DINE_IN",
+      "TAKEOUT"
+     ]
+    },
+    "status": {
+     "type": "string",
+     "enum": [
+      "PLACED",
+      "ACCEPTED",
+      "PREPARING",
+      "READY",
+      "COMPLETED",
+      "CANCELLED"
+     ]
+    },
+    "paymentStatus": {
+     "type": "string",
+     "enum": [
+      "UNPAID",
+      "PAID",
+      "REFUNDED"
+     ]
+    },
+    "subtotal": {
+     "type": "number"
+    },
+    "discountAmount": {
+     "type": "number"
+    },
+    "totalAmount": {
+     "type": "number"
+    },
+    "itemCount": {
+     "type": "integer",
+     "format": "int64"
+    },
+    "orderedAt": {
+     "type": "string",
+     "format": "date-time"
+    },
+    "paidAt": {
+     "type": "string",
+     "format": "date-time"
+    },
+    "completedAt": {
+     "type": "string",
+     "format": "date-time"
+    },
+    "cancelledAt": {
+     "type": "string",
+     "format": "date-time"
+    }
+   }
+  },
+  "StoreOrderDailySales": {
+   "properties": {
+    "date": {
+     "type": "string",
+     "format": "date"
+    },
+    "orderCount": {
+     "type": "integer",
+     "format": "int64"
+    },
+    "cancelledCount": {
+     "type": "integer",
+     "format": "int64"
+    },
+    "paidCount": {
+     "type": "integer",
+     "format": "int64"
+    },
+    "paidTotal": {
+     "type": "number"
+    },
+    "refundedCount": {
+     "type": "integer",
+     "format": "int64"
+    },
+    "refundedTotal": {
+     "type": "number"
+    }
+   }
+  },
+  "StoreOrderStoreSales": {
+   "properties": {
+    "storeId": {
+     "type": "integer",
+     "format": "int64"
+    },
+    "storeCode": {
+     "type": "string"
+    },
+    "storeName": {
+     "type": "string"
+    },
+    "golfCourseId": {
+     "type": "integer",
+     "format": "int64"
+    },
+    "orderCount": {
+     "type": "integer",
+     "format": "int64"
+    },
+    "cancelledCount": {
+     "type": "integer",
+     "format": "int64"
+    },
+    "paidCount": {
+     "type": "integer",
+     "format": "int64"
+    },
+    "paidTotal": {
+     "type": "number"
+    },
+    "refundedCount": {
+     "type": "integer",
+     "format": "int64"
+    },
+    "refundedTotal": {
+     "type": "number"
+    },
+    "days": {
+     "type": "array",
+     "items": {
+      "$ref": "#/components/schemas/StoreOrderDailySales"
+     }
+    }
+   }
+  },
+  "StoreOrderStoreSalesSummaryResponse": {
+   "properties": {
+    "from": {
+     "type": "string",
+     "format": "date"
+    },
+    "to": {
+     "type": "string",
+     "format": "date"
+    },
+    "orderCount": {
+     "type": "integer",
+     "format": "int64"
+    },
+    "cancelledCount": {
+     "type": "integer",
+     "format": "int64"
+    },
+    "paidCount": {
+     "type": "integer",
+     "format": "int64"
+    },
+    "paidTotal": {
+     "type": "number"
+    },
+    "refundedCount": {
+     "type": "integer",
+     "format": "int64"
+    },
+    "refundedTotal": {
+     "type": "number"
+    },
+    "stores": {
+     "type": "array",
+     "items": {
+      "$ref": "#/components/schemas/StoreOrderStoreSales"
+     }
+    }
+   }
+  },
+  "PageResultStoreBrandResponse": {
+   "properties": {
+    "items": {
+     "type": "array",
+     "items": {
+      "$ref": "#/components/schemas/StoreBrandResponse"
+     }
+    },
+    "page": {
+     "type": "integer",
+     "format": "int32"
+    },
+    "size": {
+     "type": "integer",
+     "format": "int32"
+    },
+    "total": {
+     "type": "integer",
+     "format": "int64"
+    }
+   }
+  },
+  "PageResultHrStaffResponse": {
+   "properties": {
+    "items": {
+     "type": "array",
+     "items": {
+      "$ref": "#/components/schemas/HrStaffResponse"
+     }
+    },
+    "page": {
+     "type": "integer",
+     "format": "int32"
+    },
+    "size": {
+     "type": "integer",
+     "format": "int32"
+    },
+    "total": {
+     "type": "integer",
+     "format": "int64"
+    }
+   }
+  },
+  "PageResultHrShiftResponse": {
+   "properties": {
+    "items": {
+     "type": "array",
+     "items": {
+      "$ref": "#/components/schemas/HrShiftResponse"
+     }
+    },
+    "page": {
+     "type": "integer",
+     "format": "int32"
+    },
+    "size": {
+     "type": "integer",
+     "format": "int32"
+    },
+    "total": {
+     "type": "integer",
+     "format": "int64"
+    }
+   }
+  },
+  "PageResultBillingServiceFeeResponse": {
+   "properties": {
+    "items": {
+     "type": "array",
+     "items": {
+      "$ref": "#/components/schemas/BillingServiceFeeResponse"
+     }
+    },
+    "page": {
+     "type": "integer",
+     "format": "int32"
+    },
+    "size": {
+     "type": "integer",
+     "format": "int32"
+    },
+    "total": {
+     "type": "integer",
+     "format": "int64"
+    }
+   }
+  },
+  "PageResultRoundSummary": {
+   "properties": {
+    "items": {
+     "type": "array",
+     "items": {
+      "$ref": "#/components/schemas/RoundSummary"
+     }
+    },
+    "page": {
+     "type": "integer",
+     "format": "int32"
+    },
+    "size": {
+     "type": "integer",
+     "format": "int32"
+    },
+    "total": {
+     "type": "integer",
+     "format": "int64"
+    }
+   }
+  },
+  "RoundSummary": {
+   "properties": {
+    "id": {
+     "type": "integer",
+     "format": "int64"
+    },
+    "roundNo": {
+     "type": "string"
+    },
+    "golfCourseId": {
+     "type": "integer",
+     "format": "int64"
+    },
+    "reservationId": {
+     "type": "integer",
+     "format": "int64"
+    },
+    "playDate": {
+     "type": "string",
+     "format": "date"
+    },
+    "teeOffTime": {
+     "type": "string"
+    },
+    "plannedHoles": {
+     "type": "integer",
+     "format": "int32"
+    },
+    "status": {
+     "type": "string",
+     "enum": [
+      "CHECKED_IN",
+      "PLAYING",
+      "FINISHED",
+      "CANCELLED"
+     ]
+    },
+    "currentCourseId": {
+     "type": "integer",
+     "format": "int64"
+    },
+    "currentCourseName": {
+     "type": "string"
+    },
+    "settlementStatus": {
+     "type": "string",
+     "enum": [
+      "UNPAID",
+      "PARTIAL",
+      "PAID"
+     ]
+    },
+    "playerCount": {
+     "type": "integer",
+     "format": "int32"
+    },
+    "playerNames": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     }
+    },
+    "checkedInAt": {
+     "type": "string",
+     "format": "date-time"
+    },
+    "startedAt": {
+     "type": "string",
+     "format": "date-time"
+    },
+    "finishedAt": {
+     "type": "string",
+     "format": "date-time"
+    }
+   }
+  },
+  "BillingBillLine": {
+   "properties": {
+    "roundPlayerId": {
+     "type": "integer",
+     "format": "int64"
+    },
+    "playerName": {
+     "type": "string"
+    },
+    "chargeTotal": {
+     "type": "number"
+    },
+    "paidTotal": {
+     "type": "number"
+    },
+    "balance": {
+     "type": "number"
+    }
+   }
+  },
+  "BillingBillResponse": {
+   "properties": {
+    "roundId": {
+     "type": "integer",
+     "format": "int64"
+    },
+    "roundNo": {
+     "type": "string"
+    },
+    "roundStatus": {
+     "type": "string",
+     "enum": [
+      "CHECKED_IN",
+      "PLAYING",
+      "FINISHED",
+      "CANCELLED"
+     ]
+    },
+    "settlementStatus": {
+     "type": "string",
+     "enum": [
+      "UNPAID",
+      "PARTIAL",
+      "PAID"
+     ]
+    },
+    "settlementClosed": {
+     "type": "boolean"
+    },
+    "summary": {
+     "$ref": "#/components/schemas/BillingBillSummary"
+    },
+    "lines": {
+     "type": "array",
+     "items": {
+      "$ref": "#/components/schemas/BillingBillLine"
+     }
+    },
+    "charges": {
+     "type": "array",
+     "items": {
+      "$ref": "#/components/schemas/BillingChargeResponse"
+     }
+    },
+    "payments": {
+     "type": "array",
+     "items": {
+      "$ref": "#/components/schemas/BillingPaymentResponse"
+     }
+    }
+   }
+  },
+  "RoundEventResponse": {
+   "properties": {
+    "id": {
+     "type": "integer",
+     "format": "int64"
+    },
+    "type": {
+     "type": "string",
+     "enum": [
+      "CHECK_IN",
+      "PLAYER_ADDED",
+      "PLAYER_REMOVED",
+      "START",
+      "COURSE_CHANGED",
+      "CADDIE_ASSIGNED",
+      "CADDIE_RELEASED",
+      "CART_ASSIGNED",
+      "CART_RELEASED",
+      "SCORE_RECORDED",
+      "CHARGE_ADDED",
+      "CHARGE_VOIDED",
+      "PAYMENT_RECEIVED",
+      "PAYMENT_CANCELLED",
+      "FINISH",
+      "CANCEL"
+     ]
+    },
+    "courseId": {
+     "type": "integer",
+     "format": "int64"
+    },
+    "roundPlayerId": {
+     "type": "integer",
+     "format": "int64"
+    },
+    "message": {
+     "type": "string"
+    },
+    "actorAdminUserId": {
+     "type": "integer",
+     "format": "int64"
+    },
+    "occurredAt": {
+     "type": "string",
+     "format": "date-time"
+    }
+   }
+  },
+  "RoundBoardItem": {
+   "properties": {
+    "roundId": {
+     "type": "integer",
+     "format": "int64"
+    },
+    "roundNo": {
+     "type": "string"
+    },
+    "teeOffTime": {
+     "type": "string"
+    },
+    "plannedHoles": {
+     "type": "integer",
+     "format": "int32"
+    },
+    "status": {
+     "type": "string",
+     "enum": [
+      "CHECKED_IN",
+      "PLAYING",
+      "FINISHED",
+      "CANCELLED"
+     ]
+    },
+    "currentCourseId": {
+     "type": "integer",
+     "format": "int64"
+    },
+    "currentCourseName": {
+     "type": "string"
+    },
+    "currentSeqNo": {
+     "type": "integer",
+     "format": "int32"
+    },
+    "checkedInAt": {
+     "type": "string",
+     "format": "date-time"
+    },
+    "startedAt": {
+     "type": "string",
+     "format": "date-time"
+    },
+    "finishedAt": {
+     "type": "string",
+     "format": "date-time"
+    },
+    "elapsedMinutes": {
+     "type": "integer",
+     "format": "int64"
+    },
+    "playerNames": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     }
+    },
+    "activePlayerCount": {
+     "type": "integer",
+     "format": "int32"
+    },
+    "caddies": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     }
+    },
+    "carts": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     }
+    },
+    "settlementStatus": {
+     "type": "string",
+     "enum": [
+      "UNPAID",
+      "PARTIAL",
+      "PAID"
+     ]
+    }
+   }
+  },
+  "RoundBoardResponse": {
+   "properties": {
+    "golfCourseId": {
+     "type": "integer",
+     "format": "int64"
+    },
+    "date": {
+     "type": "string",
+     "format": "date"
+    },
+    "checkedInCount": {
+     "type": "integer",
+     "format": "int32"
+    },
+    "playingCount": {
+     "type": "integer",
+     "format": "int32"
+    },
+    "finishedCount": {
+     "type": "integer",
+     "format": "int32"
+    },
+    "rounds": {
+     "type": "array",
+     "items": {
+      "$ref": "#/components/schemas/RoundBoardItem"
+     }
+    }
+   }
+  },
+  "PageResultReservationRow": {
+   "properties": {
+    "items": {
+     "type": "array",
+     "items": {
+      "$ref": "#/components/schemas/ReservationRow"
+     }
+    },
+    "page": {
+     "type": "integer",
+     "format": "int32"
+    },
+    "size": {
+     "type": "integer",
+     "format": "int32"
+    },
+    "total": {
+     "type": "integer",
+     "format": "int64"
+    }
+   }
+  },
+  "ReservationRow": {
+   "properties": {
+    "id": {
+     "type": "integer",
+     "format": "int64"
+    },
+    "reservationNo": {
+     "type": "string"
+    },
+    "memberId": {
+     "type": "integer",
+     "format": "int64"
+    },
+    "memberName": {
+     "type": "string"
+    },
+    "memberPhone": {
+     "type": "string"
+    },
+    "golfCourseId": {
+     "type": "integer",
+     "format": "int64"
+    },
+    "golfCourseName": {
+     "type": "string"
+    },
+    "teeTimeId": {
+     "type": "integer",
+     "format": "int64"
+    },
+    "course": {
+     "type": "string"
+    },
+    "playAt": {
+     "type": "string",
+     "format": "date-time"
+    },
+    "playerCount": {
+     "type": "integer",
+     "format": "int32"
+    },
+    "status": {
+     "type": "string",
+     "enum": [
+      "PENDING",
+      "PENDING_PAYMENT",
+      "PAYING",
+      "CONFIRMED",
+      "REFUND_PENDING",
+      "CANCELLED",
+      "COMPLETED",
+      "NO_SHOW",
+      "FAILED"
+     ]
+    },
+    "totalAmount": {
+     "type": "number"
+    },
+    "reservedAt": {
+     "type": "string",
+     "format": "date-time"
+    }
+   }
+  },
+  "PageResultRentalSummaryResponse": {
+   "properties": {
+    "items": {
+     "type": "array",
+     "items": {
+      "$ref": "#/components/schemas/RentalSummaryResponse"
+     }
+    },
+    "page": {
+     "type": "integer",
+     "format": "int32"
+    },
+    "size": {
+     "type": "integer",
+     "format": "int32"
+    },
+    "total": {
+     "type": "integer",
+     "format": "int64"
+    }
+   }
+  },
+  "RentalSummaryResponse": {
+   "properties": {
+    "id": {
+     "type": "integer",
+     "format": "int64"
+    },
+    "rentalNo": {
+     "type": "string"
+    },
+    "golfCourseId": {
+     "type": "integer",
+     "format": "int64"
+    },
+    "reservationId": {
+     "type": "integer",
+     "format": "int64"
+    },
+    "roundId": {
+     "type": "integer",
+     "format": "int64"
+    },
+    "memberId": {
+     "type": "integer",
+     "format": "int64"
+    },
+    "renterName": {
+     "type": "string"
+    },
+    "renterPhone": {
+     "type": "string"
+    },
+    "status": {
+     "type": "string",
+     "enum": [
+      "RESERVED",
+      "RENTED",
+      "PARTIALLY_RETURNED",
+      "RETURNED",
+      "CANCELLED",
+      "OVERDUE"
+     ]
+    },
+    "rentedAt": {
+     "type": "string",
+     "format": "date-time"
+    },
+    "dueAt": {
+     "type": "string",
+     "format": "date-time"
+    },
+    "returnedAt": {
+     "type": "string",
+     "format": "date-time"
+    },
+    "rentalFeeTotal": {
+     "type": "number"
+    },
+    "depositTotal": {
+     "type": "number"
+    },
+    "damageFeeTotal": {
+     "type": "number"
+    },
+    "overdue": {
+     "type": "boolean"
+    },
+    "memo": {
+     "type": "string"
+    },
+    "createdAt": {
+     "type": "string",
+     "format": "date-time"
+    }
+   }
+  },
+  "PageResultRentalEquipmentResponse": {
+   "properties": {
+    "items": {
+     "type": "array",
+     "items": {
+      "$ref": "#/components/schemas/RentalEquipmentResponse"
+     }
+    },
+    "page": {
+     "type": "integer",
+     "format": "int32"
+    },
+    "size": {
+     "type": "integer",
+     "format": "int32"
+    },
+    "total": {
+     "type": "integer",
+     "format": "int64"
+    }
+   }
+  },
+  "PageResultRentalStockTxnResponse": {
+   "properties": {
+    "items": {
+     "type": "array",
+     "items": {
+      "$ref": "#/components/schemas/RentalStockTxnResponse"
+     }
+    },
+    "page": {
+     "type": "integer",
+     "format": "int32"
+    },
+    "size": {
+     "type": "integer",
+     "format": "int32"
+    },
+    "total": {
+     "type": "integer",
+     "format": "int64"
+    }
+   }
+  },
+  "InventoryPoSummary": {
+   "properties": {
+    "id": {
+     "type": "integer",
+     "format": "int64"
+    },
+    "poNo": {
+     "type": "string"
+    },
+    "vendorName": {
+     "type": "string"
+    },
+    "orderedAt": {
+     "type": "string",
+     "format": "date"
+    },
+    "expectedAt": {
+     "type": "string",
+     "format": "date"
+    },
+    "status": {
+     "type": "string",
+     "enum": [
+      "DRAFT",
+      "ORDERED",
+      "PARTIAL",
+      "RECEIVED",
+      "CANCELLED"
+     ]
+    },
+    "totalAmount": {
+     "type": "number"
+    },
+    "createdBy": {
+     "type": "integer",
+     "format": "int64"
+    }
+   }
+  },
+  "PageResultInventoryPoSummary": {
+   "properties": {
+    "items": {
+     "type": "array",
+     "items": {
+      "$ref": "#/components/schemas/InventoryPoSummary"
+     }
+    },
+    "page": {
+     "type": "integer",
+     "format": "int32"
+    },
+    "size": {
+     "type": "integer",
+     "format": "int32"
+    },
+    "total": {
+     "type": "integer",
+     "format": "int64"
+    }
+   }
+  },
+  "PageResultCrmPromotionResponse": {
+   "properties": {
+    "items": {
+     "type": "array",
+     "items": {
+      "$ref": "#/components/schemas/CrmPromotionResponse"
+     }
+    },
+    "page": {
+     "type": "integer",
+     "format": "int32"
+    },
+    "size": {
+     "type": "integer",
+     "format": "int32"
+    },
+    "total": {
+     "type": "integer",
+     "format": "int64"
+    }
+   }
+  },
+  "PageResultCrmRedemptionResponse": {
+   "properties": {
+    "items": {
+     "type": "array",
+     "items": {
+      "$ref": "#/components/schemas/CrmRedemptionResponse"
+     }
+    },
+    "page": {
+     "type": "integer",
+     "format": "int32"
+    },
+    "size": {
+     "type": "integer",
+     "format": "int32"
+    },
+    "total": {
+     "type": "integer",
+     "format": "int64"
+    }
+   }
+  },
+  "CrmPromotionQuote": {
+   "properties": {
+    "valid": {
+     "type": "boolean"
+    },
+    "message": {
+     "type": "string"
+    },
+    "promotionId": {
+     "type": "integer",
+     "format": "int64"
+    },
+    "code": {
+     "type": "string"
+    },
+    "name": {
+     "type": "string"
+    },
+    "discountType": {
+     "type": "string",
+     "enum": [
+      "AMOUNT",
+      "PERCENT"
+     ]
+    },
+    "discountValue": {
+     "type": "number"
+    },
+    "baseAmount": {
+     "type": "number"
+    },
+    "discountAmount": {
+     "type": "number"
+    },
+    "finalAmount": {
+     "type": "number"
+    }
+   }
+  },
+  "SystemPermissionResponse": {
+   "properties": {
+    "id": {
+     "type": "integer",
+     "format": "int64"
+    },
+    "code": {
+     "type": "string"
+    },
+    "name": {
+     "type": "string"
+    },
+    "moduleCode": {
+     "type": "string"
+    }
+   }
+  },
+  "PageResultHrPayrollResponse": {
+   "properties": {
+    "items": {
+     "type": "array",
+     "items": {
+      "$ref": "#/components/schemas/HrPayrollResponse"
+     }
+    },
+    "page": {
+     "type": "integer",
+     "format": "int32"
+    },
+    "size": {
+     "type": "integer",
+     "format": "int32"
+    },
+    "total": {
+     "type": "integer",
+     "format": "int64"
+    }
+   }
+  },
+  "PageResultPaymentResponse": {
+   "properties": {
+    "items": {
+     "type": "array",
+     "items": {
+      "$ref": "#/components/schemas/PaymentResponse"
+     }
+    },
+    "page": {
+     "type": "integer",
+     "format": "int32"
+    },
+    "size": {
+     "type": "integer",
+     "format": "int32"
+    },
+    "total": {
+     "type": "integer",
+     "format": "int64"
+    }
+   }
+  },
+  "PaymentResponse": {
+   "properties": {
+    "id": {
+     "type": "integer",
+     "format": "int64"
+    },
+    "reservationId": {
+     "type": "integer",
+     "format": "int64"
+    },
+    "reservationNo": {
+     "type": "string"
+    },
+    "memberName": {
+     "type": "string"
+    },
+    "type": {
+     "type": "string",
+     "enum": [
+      "PAYMENT",
+      "REFUND"
+     ]
+    },
+    "status": {
+     "type": "string",
+     "enum": [
+      "READY",
+      "PENDING",
+      "SUCCEEDED",
+      "PAID",
+      "FAILED",
+      "CANCELLED",
+      "REFUNDED"
+     ]
+    },
+    "method": {
+     "type": "string"
+    },
+    "pgProvider": {
+     "type": "string"
+    },
+    "pgTransactionId": {
+     "type": "string"
+    },
+    "erp": {
+     "type": "boolean"
+    },
+    "amount": {
+     "type": "number"
+    },
+    "requestedAt": {
+     "type": "string",
+     "format": "date-time"
+    },
+    "completedAt": {
+     "type": "string",
+     "format": "date-time"
+    },
+    "refundedAt": {
+     "type": "string",
+     "format": "date-time"
+    },
+    "failureReason": {
+     "type": "string"
+    }
+   }
+  },
+  "PaymentDetail": {
+   "properties": {
+    "payment": {
+     "$ref": "#/components/schemas/PaymentResponse"
+    },
+    "reservation": {
+     "$ref": "#/components/schemas/PaymentReservationSummary"
+    }
+   }
+  },
+  "PaymentReservationSummary": {
+   "properties": {
+    "reservationId": {
+     "type": "integer",
+     "format": "int64"
+    },
+    "reservationNo": {
+     "type": "string"
+    },
+    "reservationStatus": {
+     "type": "string"
+    },
+    "memberId": {
+     "type": "integer",
+     "format": "int64"
+    },
+    "memberName": {
+     "type": "string"
+    },
+    "memberPhone": {
+     "type": "string"
+    },
+    "totalAmount": {
+     "type": "number"
+    },
+    "playAt": {
+     "type": "string",
+     "format": "date-time"
+    }
+   }
+  },
+  "PageResultAccountingExpenseResponse": {
+   "properties": {
+    "items": {
+     "type": "array",
+     "items": {
+      "$ref": "#/components/schemas/AccountingExpenseResponse"
+     }
+    },
+    "page": {
+     "type": "integer",
+     "format": "int32"
+    },
+    "size": {
+     "type": "integer",
+     "format": "int32"
+    },
+    "total": {
+     "type": "integer",
+     "format": "int64"
+    }
+   }
+  },
+  "PageResultCrmNotificationResponse": {
+   "properties": {
+    "items": {
+     "type": "array",
+     "items": {
+      "$ref": "#/components/schemas/CrmNotificationResponse"
+     }
+    },
+    "page": {
+     "type": "integer",
+     "format": "int32"
+    },
+    "size": {
+     "type": "integer",
+     "format": "int32"
+    },
+    "total": {
+     "type": "integer",
+     "format": "int64"
+    }
+   }
+  },
+  "PageResultMemberResponse": {
+   "properties": {
+    "items": {
+     "type": "array",
+     "items": {
+      "$ref": "#/components/schemas/MemberResponse"
+     }
+    },
+    "page": {
+     "type": "integer",
+     "format": "int32"
+    },
+    "size": {
+     "type": "integer",
+     "format": "int32"
+    },
+    "total": {
+     "type": "integer",
+     "format": "int64"
+    }
+   }
+  },
+  "MemberReservationRow": {
+   "properties": {
+    "reservationId": {
+     "type": "integer",
+     "format": "int64"
+    },
+    "reservationNo": {
+     "type": "string"
+    },
+    "teeTimeId": {
+     "type": "integer",
+     "format": "int64"
+    },
+    "golfCourseId": {
+     "type": "integer",
+     "format": "int64"
+    },
+    "golfCourseName": {
+     "type": "string"
+    },
+    "playAt": {
+     "type": "string",
+     "format": "date-time"
+    },
+    "playerCount": {
+     "type": "integer",
+     "format": "int32"
+    },
+    "status": {
+     "type": "string"
+    },
+    "totalAmount": {
+     "type": "number"
+    },
+    "reservedAt": {
+     "type": "string",
+     "format": "date-time"
+    },
+    "cancelledAt": {
+     "type": "string",
+     "format": "date-time"
+    }
+   }
+  },
+  "PageResultMemberReservationRow": {
+   "properties": {
+    "items": {
+     "type": "array",
+     "items": {
+      "$ref": "#/components/schemas/MemberReservationRow"
+     }
+    },
+    "page": {
+     "type": "integer",
+     "format": "int32"
+    },
+    "size": {
+     "type": "integer",
+     "format": "int32"
+    },
+    "total": {
+     "type": "integer",
+     "format": "int64"
+    }
+   }
+  },
+  "PageResultLodgingRoomResponse": {
+   "properties": {
+    "items": {
+     "type": "array",
+     "items": {
+      "$ref": "#/components/schemas/LodgingRoomResponse"
+     }
+    },
+    "page": {
+     "type": "integer",
+     "format": "int32"
+    },
+    "size": {
+     "type": "integer",
+     "format": "int32"
+    },
+    "total": {
+     "type": "integer",
+     "format": "int64"
+    }
+   }
+  },
+  "LodgingAvailableRoomResponse": {
+   "properties": {
+    "room": {
+     "$ref": "#/components/schemas/LodgingRoomResponse"
+    },
+    "bookingType": {
+     "type": "string",
+     "enum": [
+      "DAY_USE",
+      "OVERNIGHT"
+     ]
+    },
+    "scheduledCheckInAt": {
+     "type": "string",
+     "format": "date-time"
+    },
+    "scheduledCheckOutAt": {
+     "type": "string",
+     "format": "date-time"
+    },
+    "nights": {
+     "type": "integer",
+     "format": "int32"
+    },
+    "dayUseHours": {
+     "type": "integer",
+     "format": "int32"
+    },
+    "rateAmount": {
+     "type": "number"
+    },
+    "totalAmount": {
+     "type": "number"
+    }
+   }
+  },
+  "PageResultLodgingBookingResponse": {
+   "properties": {
+    "items": {
+     "type": "array",
+     "items": {
+      "$ref": "#/components/schemas/LodgingBookingResponse"
+     }
+    },
+    "page": {
+     "type": "integer",
+     "format": "int32"
+    },
+    "size": {
+     "type": "integer",
+     "format": "int32"
+    },
+    "total": {
+     "type": "integer",
+     "format": "int64"
+    }
+   }
+  },
+  "LodgingCalendarBooking": {
+   "properties": {
+    "id": {
+     "type": "integer",
+     "format": "int64"
+    },
+    "bookingNo": {
+     "type": "string"
+    },
+    "bookingType": {
+     "type": "string",
+     "enum": [
+      "DAY_USE",
+      "OVERNIGHT"
+     ]
+    },
+    "guestName": {
+     "type": "string"
+    },
+    "scheduledCheckInAt": {
+     "type": "string",
+     "format": "date-time"
+    },
+    "scheduledCheckOutAt": {
+     "type": "string",
+     "format": "date-time"
+    },
+    "status": {
+     "type": "string",
+     "enum": [
+      "PENDING",
+      "CONFIRMED",
+      "CHECKED_IN",
+      "CHECKED_OUT",
+      "CANCELLED",
+      "NO_SHOW"
+     ]
+    },
+    "paymentStatus": {
+     "type": "string",
+     "enum": [
+      "UNPAID",
+      "PARTIAL",
+      "PAID",
+      "REFUNDED"
+     ]
+    },
+    "totalAmount": {
+     "type": "number"
+    }
+   }
+  },
+  "LodgingCalendarResponse": {
+   "properties": {
+    "golfCourseId": {
+     "type": "integer",
+     "format": "int64"
+    },
+    "roomTypeId": {
+     "type": "integer",
+     "format": "int64"
+    },
+    "from": {
+     "type": "string",
+     "format": "date"
+    },
+    "to": {
+     "type": "string",
+     "format": "date"
+    },
+    "rooms": {
+     "type": "array",
+     "items": {
+      "$ref": "#/components/schemas/LodgingCalendarRoom"
+     }
+    }
+   }
+  },
+  "LodgingCalendarRoom": {
+   "properties": {
+    "lodgingRoomId": {
+     "type": "integer",
+     "format": "int64"
+    },
+    "roomCode": {
+     "type": "string"
+    },
+    "roomName": {
+     "type": "string"
+    },
+    "roomTypeId": {
+     "type": "integer",
+     "format": "int64"
+    },
+    "roomTypeCode": {
+     "type": "string"
+    },
+    "roomTypeName": {
+     "type": "string"
+    },
+    "status": {
+     "type": "string",
+     "enum": [
+      "AVAILABLE",
+      "CLEANING",
+      "MAINTENANCE",
+      "CLOSED"
+     ]
+    },
+    "bookings": {
+     "type": "array",
+     "items": {
+      "$ref": "#/components/schemas/LodgingCalendarBooking"
+     }
+    }
+   }
+  },
+  "AccountingJournalEntrySummary": {
+   "properties": {
+    "id": {
+     "type": "integer",
+     "format": "int64"
+    },
+    "golfCourseId": {
+     "type": "integer",
+     "format": "int64"
+    },
+    "entryNo": {
+     "type": "string"
+    },
+    "businessDate": {
+     "type": "string",
+     "format": "date"
+    },
+    "description": {
+     "type": "string"
+    },
+    "sourceType": {
+     "type": "string"
+    },
+    "sourceId": {
+     "type": "integer",
+     "format": "int64"
+    },
+    "status": {
+     "type": "string",
+     "enum": [
+      "DRAFT",
+      "POSTED",
+      "VOID"
+     ]
+    },
+    "totalDebit": {
+     "type": "number"
+    },
+    "totalCredit": {
+     "type": "number"
+    },
+    "createdBy": {
+     "type": "integer",
+     "format": "int64"
+    },
+    "postedAt": {
+     "type": "string",
+     "format": "date-time"
+    },
+    "createdAt": {
+     "type": "string",
+     "format": "date-time"
+    }
+   }
+  },
+  "PageResultAccountingJournalEntrySummary": {
+   "properties": {
+    "items": {
+     "type": "array",
+     "items": {
+      "$ref": "#/components/schemas/AccountingJournalEntrySummary"
+     }
+    },
+    "page": {
+     "type": "integer",
+     "format": "int32"
+    },
+    "size": {
+     "type": "integer",
+     "format": "int32"
+    },
+    "total": {
+     "type": "integer",
+     "format": "int64"
+    }
+   }
+  },
+  "AccountingTrialBalanceResponse": {
+   "properties": {
+    "golfCourseId": {
+     "type": "integer",
+     "format": "int64"
+    },
+    "from": {
+     "type": "string",
+     "format": "date"
+    },
+    "to": {
+     "type": "string",
+     "format": "date"
+    },
+    "rows": {
+     "type": "array",
+     "items": {
+      "$ref": "#/components/schemas/AccountingTrialBalanceRow"
+     }
+    },
+    "debitTotal": {
+     "type": "number"
+    },
+    "creditTotal": {
+     "type": "number"
+    },
+    "balanced": {
+     "type": "boolean"
+    }
+   }
+  },
+  "AccountingTrialBalanceRow": {
+   "properties": {
+    "accountId": {
+     "type": "integer",
+     "format": "int64"
+    },
+    "accountCode": {
+     "type": "string"
+    },
+    "accountName": {
+     "type": "string"
+    },
+    "accountType": {
+     "type": "string",
+     "enum": [
+      "ASSET",
+      "LIABILITY",
+      "EQUITY",
+      "REVENUE",
+      "EXPENSE"
+     ]
+    },
+    "debitTotal": {
+     "type": "number"
+    },
+    "creditTotal": {
+     "type": "number"
+    },
+    "balance": {
+     "type": "number"
+    }
+   }
+  },
+  "PageResultInventoryTransactionResponse": {
+   "properties": {
+    "items": {
+     "type": "array",
+     "items": {
+      "$ref": "#/components/schemas/InventoryTransactionResponse"
+     }
+    },
+    "page": {
+     "type": "integer",
+     "format": "int32"
+    },
+    "size": {
+     "type": "integer",
+     "format": "int32"
+    },
+    "total": {
+     "type": "integer",
+     "format": "int64"
+    }
+   }
+  },
+  "PageResultInventoryItemResponse": {
+   "properties": {
+    "items": {
+     "type": "array",
+     "items": {
+      "$ref": "#/components/schemas/InventoryItemResponse"
+     }
+    },
+    "page": {
+     "type": "integer",
+     "format": "int32"
+    },
+    "size": {
+     "type": "integer",
+     "format": "int32"
+    },
+    "total": {
+     "type": "integer",
+     "format": "int64"
+    }
+   }
+  },
+  "PageResultFileResponse": {
+   "properties": {
+    "items": {
+     "type": "array",
+     "items": {
+      "$ref": "#/components/schemas/FileResponse"
+     }
+    },
+    "page": {
+     "type": "integer",
+     "format": "int32"
+    },
+    "size": {
+     "type": "integer",
+     "format": "int32"
+    },
+    "total": {
+     "type": "integer",
+     "format": "int64"
+    }
+   }
+  },
+  "FeeQuote": {
+   "properties": {
+    "golfCourseId": {
+     "type": "integer",
+     "format": "int64"
+    },
+    "date": {
+     "type": "string",
+     "format": "date"
+    },
+    "time": {
+     "type": "string"
+    },
+    "policyId": {
+     "type": "integer",
+     "format": "int64"
+    },
+    "policyName": {
+     "type": "string"
+    },
+    "baseFee": {
+     "type": "number"
+    },
+    "discountAmount": {
+     "type": "number"
+    },
+    "netFee": {
+     "type": "number"
+    }
+   }
+  },
+  "PageResultFacilityUnitResponse": {
+   "properties": {
+    "items": {
+     "type": "array",
+     "items": {
+      "$ref": "#/components/schemas/FacilityUnitResponse"
+     }
+    },
+    "page": {
+     "type": "integer",
+     "format": "int32"
+    },
+    "size": {
+     "type": "integer",
+     "format": "int32"
+    },
+    "total": {
+     "type": "integer",
+     "format": "int64"
+    }
+   }
+  },
+  "FacilityAvailableUnitResponse": {
+   "properties": {
+    "unit": {
+     "$ref": "#/components/schemas/FacilityUnitResponse"
+    },
+    "facilityRoomTypeId": {
+     "type": "integer",
+     "format": "int64"
+    },
+    "roomTypeName": {
+     "type": "string"
+    },
+    "hourlyRate": {
+     "type": "number"
+    },
+    "bookingHours": {
+     "type": "number"
+    },
+    "estimatedBaseAmount": {
+     "type": "number"
+    }
+   }
+  },
+  "PageResultFacilityBookingResponse": {
+   "properties": {
+    "items": {
+     "type": "array",
+     "items": {
+      "$ref": "#/components/schemas/FacilityBookingResponse"
+     }
+    },
+    "page": {
+     "type": "integer",
+     "format": "int32"
+    },
+    "size": {
+     "type": "integer",
+     "format": "int32"
+    },
+    "total": {
+     "type": "integer",
+     "format": "int64"
+    }
+   }
+  },
+  "FacilityCalendarBooking": {
+   "properties": {
+    "id": {
+     "type": "integer",
+     "format": "int64"
+    },
+    "bookingNo": {
+     "type": "string"
+    },
+    "status": {
+     "type": "string",
+     "enum": [
+      "PENDING",
+      "CONFIRMED",
+      "CHECKED_IN",
+      "CHECKED_OUT",
+      "CANCELLED",
+      "NO_SHOW"
+     ]
+    },
+    "startAt": {
+     "type": "string",
+     "format": "date-time"
+    },
+    "endAt": {
+     "type": "string",
+     "format": "date-time"
+    },
+    "bookingHours": {
+     "type": "number"
+    },
+    "guestName": {
+     "type": "string"
+    },
+    "guestCount": {
+     "type": "integer",
+     "format": "int32"
+    },
+    "paymentStatus": {
+     "type": "string",
+     "enum": [
+      "UNPAID",
+      "PARTIAL",
+      "PAID",
+      "REFUNDED"
+     ]
+    }
+   }
+  },
+  "FacilityCalendarResponse": {
+   "properties": {
+    "facilityId": {
+     "type": "integer",
+     "format": "int64"
+    },
+    "facilityCode": {
+     "type": "string"
+    },
+    "facilityName": {
+     "type": "string"
+    },
+    "facilityType": {
+     "type": "string",
+     "enum": [
+      "MEETING_ROOM",
+      "BANQUET_HALL"
+     ]
+    },
+    "facilityActive": {
+     "type": "boolean"
+    },
+    "from": {
+     "type": "string",
+     "format": "date"
+    },
+    "to": {
+     "type": "string",
+     "format": "date"
+    },
+    "units": {
+     "type": "array",
+     "items": {
+      "$ref": "#/components/schemas/FacilityCalendarUnit"
+     }
+    }
+   }
+  },
+  "FacilityCalendarUnit": {
+   "properties": {
+    "unitId": {
+     "type": "integer",
+     "format": "int64"
+    },
+    "unitCode": {
+     "type": "string"
+    },
+    "unitName": {
+     "type": "string"
+    },
+    "facilityRoomTypeId": {
+     "type": "integer",
+     "format": "int64"
+    },
+    "roomTypeName": {
+     "type": "string"
+    },
+    "capacity": {
+     "type": "integer",
+     "format": "int32"
+    },
+    "status": {
+     "type": "string",
+     "enum": [
+      "AVAILABLE",
+      "MAINTENANCE",
+      "CLOSED"
+     ]
+    },
+    "bookings": {
+     "type": "array",
+     "items": {
+      "$ref": "#/components/schemas/FacilityCalendarBooking"
+     }
+    }
+   }
+  },
+  "PageResultFacilityResponse": {
+   "properties": {
+    "items": {
+     "type": "array",
+     "items": {
+      "$ref": "#/components/schemas/FacilityResponse"
+     }
+    },
+    "page": {
+     "type": "integer",
+     "format": "int32"
+    },
+    "size": {
+     "type": "integer",
+     "format": "int32"
+    },
+    "total": {
+     "type": "integer",
+     "format": "int64"
+    }
+   }
+  },
+  "PageResultEquipmentResponse": {
+   "properties": {
+    "items": {
+     "type": "array",
+     "items": {
+      "$ref": "#/components/schemas/EquipmentResponse"
+     }
+    },
+    "page": {
+     "type": "integer",
+     "format": "int32"
+    },
+    "size": {
+     "type": "integer",
+     "format": "int32"
+    },
+    "total": {
+     "type": "integer",
+     "format": "int64"
+    }
+   }
+  },
+  "PageResultEquipmentMaintenanceResponse": {
+   "properties": {
+    "items": {
+     "type": "array",
+     "items": {
+      "$ref": "#/components/schemas/EquipmentMaintenanceResponse"
+     }
+    },
+    "page": {
+     "type": "integer",
+     "format": "int32"
+    },
+    "size": {
+     "type": "integer",
+     "format": "int32"
+    },
+    "total": {
+     "type": "integer",
+     "format": "int64"
+    }
+   }
+  },
+  "DashboardRecentReservation": {
+   "properties": {
+    "id": {
+     "type": "integer",
+     "format": "int64"
+    },
+    "reservationNo": {
+     "type": "string"
+    },
+    "memberName": {
+     "type": "string"
+    },
+    "golfCourseName": {
+     "type": "string"
+    },
+    "playAt": {
+     "type": "string",
+     "format": "date-time"
+    },
+    "playerCount": {
+     "type": "integer",
+     "format": "int32"
+    },
+    "status": {
+     "type": "string"
+    },
+    "reservedAt": {
+     "type": "string",
+     "format": "date-time"
+    }
+   }
+  },
+  "DashboardReservationStats": {
+   "properties": {
+    "total": {
+     "type": "integer",
+     "format": "int64"
+    },
+    "players": {
+     "type": "integer",
+     "format": "int64"
+    },
+    "byStatus": {
+     "type": "object",
+     "additionalProperties": {
+      "type": "integer",
+      "format": "int64"
+     }
+    }
+   }
+  },
+  "DashboardRevenue": {
+   "properties": {
+    "reservationPayments": {
+     "type": "number"
+    },
+    "roundPayments": {
+     "type": "number"
+    },
+    "total": {
+     "type": "number"
+    }
+   }
+  },
+  "DashboardRoundStats": {
+   "properties": {
+    "checkedIn": {
+     "type": "integer",
+     "format": "int64"
+    },
+    "playing": {
+     "type": "integer",
+     "format": "int64"
+    },
+    "finished": {
+     "type": "integer",
+     "format": "int64"
+    },
+    "cancelled": {
+     "type": "integer",
+     "format": "int64"
+    },
+    "inProgress": {
+     "type": "integer",
+     "format": "int64"
+    }
+   }
+  },
+  "DashboardSummary": {
+   "properties": {
+    "date": {
+     "type": "string",
+     "format": "date"
+    },
+    "reservations": {
+     "$ref": "#/components/schemas/DashboardReservationStats"
+    },
+    "teeTimes": {
+     "$ref": "#/components/schemas/DashboardTeeTimeStats"
+    },
+    "rounds": {
+     "$ref": "#/components/schemas/DashboardRoundStats"
+    },
+    "revenue": {
+     "$ref": "#/components/schemas/DashboardRevenue"
+    },
+    "pendingReservations": {
+     "type": "integer",
+     "format": "int64"
+    },
+    "activeMembers": {
+     "type": "integer",
+     "format": "int64"
+    },
+    "recentReservations": {
+     "type": "array",
+     "items": {
+      "$ref": "#/components/schemas/DashboardRecentReservation"
+     }
+    }
+   }
+  },
+  "DashboardTeeTimeStats": {
+   "properties": {
+    "total": {
+     "type": "integer",
+     "format": "int64"
+    },
+    "open": {
+     "type": "integer",
+     "format": "int64"
+    },
+    "booked": {
+     "type": "integer",
+     "format": "int64"
+    },
+    "blocked": {
+     "type": "integer",
+     "format": "int64"
+    },
+    "closed": {
+     "type": "integer",
+     "format": "int64"
+    },
+    "occupancyRate": {
+     "type": "number"
+    }
+   }
+  },
+  "BillingSettlementSummary": {
+   "properties": {
+    "id": {
+     "type": "integer",
+     "format": "int64"
+    },
+    "golfCourseId": {
+     "type": "integer",
+     "format": "int64"
+    },
+    "businessDate": {
+     "type": "string",
+     "format": "date"
+    },
+    "status": {
+     "type": "string",
+     "enum": [
+      "OPEN",
+      "CLOSED"
+     ]
+    },
+    "roundCount": {
+     "type": "integer",
+     "format": "int32"
+    },
+    "playerCount": {
+     "type": "integer",
+     "format": "int32"
+    },
+    "chargeTotal": {
+     "type": "number"
+    },
+    "discountTotal": {
+     "type": "number"
+    },
+    "paymentTotal": {
+     "type": "number"
+    },
+    "unpaidTotal": {
+     "type": "number"
+    },
+    "closedAt": {
+     "type": "string",
+     "format": "date-time"
+    },
+    "closedBy": {
+     "type": "integer",
+     "format": "int64"
+    },
+    "memo": {
+     "type": "string"
+    },
+    "updatedAt": {
+     "type": "string",
+     "format": "date-time"
+    }
+   }
+  },
+  "PageResultBillingSettlementSummary": {
+   "properties": {
+    "items": {
+     "type": "array",
+     "items": {
+      "$ref": "#/components/schemas/BillingSettlementSummary"
+     }
+    },
+    "page": {
+     "type": "integer",
+     "format": "int32"
+    },
+    "size": {
+     "type": "integer",
+     "format": "int32"
+    },
+    "total": {
+     "type": "integer",
+     "format": "int64"
+    }
+   }
+  },
+  "PageResultResourceCartResponse": {
+   "properties": {
+    "items": {
+     "type": "array",
+     "items": {
+      "$ref": "#/components/schemas/ResourceCartResponse"
+     }
+    },
+    "page": {
+     "type": "integer",
+     "format": "int32"
+    },
+    "size": {
+     "type": "integer",
+     "format": "int32"
+    },
+    "total": {
+     "type": "integer",
+     "format": "int64"
+    }
+   }
+  },
+  "PageResultResourceCaddieResponse": {
+   "properties": {
+    "items": {
+     "type": "array",
+     "items": {
+      "$ref": "#/components/schemas/ResourceCaddieResponse"
+     }
+    },
+    "page": {
+     "type": "integer",
+     "format": "int32"
+    },
+    "size": {
+     "type": "integer",
+     "format": "int32"
+    },
+    "total": {
+     "type": "integer",
+     "format": "int64"
+    }
+   }
+  },
+  "BoardRow": {
+   "properties": {
+    "id": {
+     "type": "integer",
+     "format": "int64"
+    },
+    "type": {
+     "type": "string",
+     "enum": [
+      "NOTICE",
+      "EVENT",
+      "FAQ",
+      "INQUIRY"
+     ]
+    },
+    "title": {
+     "type": "string"
+    },
+    "postStatus": {
+     "type": "string",
+     "enum": [
+      "DRAFT",
+      "PUBLISHED",
+      "HIDDEN",
+      "CLOSED"
+     ]
+    },
+    "visibility": {
+     "type": "string",
+     "enum": [
+      "PUBLIC",
+      "PRIVATE",
+      "ADMIN_ONLY"
+     ]
+    },
+    "inquiryCategory": {
+     "type": "string"
+    },
+    "inquiryStatus": {
+     "type": "string",
+     "enum": [
+      "RECEIVED",
+      "IN_PROGRESS",
+      "ANSWERED",
+      "CLOSED"
+     ]
+    },
+    "answerStatus": {
+     "type": "string",
+     "enum": [
+      "NOT_REQUIRED",
+      "WAITING",
+      "ANSWERED"
+     ]
+    },
+    "pinned": {
+     "type": "boolean"
+    },
+    "displayOrder": {
+     "type": "integer",
+     "format": "int32"
+    },
+    "viewCount": {
+     "type": "integer",
+     "format": "int64"
+    },
+    "authorType": {
+     "type": "string"
+    },
+    "authorName": {
+     "type": "string"
+    },
+    "attachmentCount": {
+     "type": "integer",
+     "format": "int32"
+    },
+    "publishStartAt": {
+     "type": "string",
+     "format": "date-time"
+    },
+    "publishEndAt": {
+     "type": "string",
+     "format": "date-time"
+    },
+    "eventStartAt": {
+     "type": "string",
+     "format": "date-time"
+    },
+    "eventEndAt": {
+     "type": "string",
+     "format": "date-time"
+    },
+    "answeredAt": {
+     "type": "string",
+     "format": "date-time"
+    },
+    "createdAt": {
+     "type": "string",
+     "format": "date-time"
+    },
+    "updatedAt": {
+     "type": "string",
+     "format": "date-time"
+    },
+    "deletedAt": {
+     "type": "string",
+     "format": "date-time"
+    }
+   }
+  },
+  "PageResultBoardRow": {
+   "properties": {
+    "items": {
+     "type": "array",
+     "items": {
+      "$ref": "#/components/schemas/BoardRow"
+     }
+    },
+    "page": {
+     "type": "integer",
+     "format": "int32"
+    },
+    "size": {
+     "type": "integer",
+     "format": "int32"
+    },
+    "total": {
+     "type": "integer",
+     "format": "int64"
+    }
+   }
+  },
+  "BoardInquirySummary": {
+   "properties": {
+    "received": {
+     "type": "integer",
+     "format": "int64"
+    },
+    "inProgress": {
+     "type": "integer",
+     "format": "int64"
+    },
+    "answered": {
+     "type": "integer",
+     "format": "int64"
+    },
+    "closed": {
+     "type": "integer",
+     "format": "int64"
+    },
+    "total": {
+     "type": "integer",
+     "format": "int64"
+    }
+   }
+  },
+  "AuditLogResponse": {
+   "properties": {
+    "id": {
+     "type": "integer",
+     "format": "int64"
+    },
+    "actorUsername": {
+     "type": "string"
+    },
+    "action": {
+     "type": "string"
+    },
+    "entityType": {
+     "type": "string"
+    },
+    "entityId": {
+     "type": "integer",
+     "format": "int64"
+    },
+    "details": {
+     "$ref": "#/components/schemas/JsonNode"
+    },
+    "createdAt": {
+     "type": "string",
+     "format": "date-time"
+    }
+   }
+  },
+  "JsonNode": {},
+  "PageResultAuditLogResponse": {
+   "properties": {
+    "items": {
+     "type": "array",
+     "items": {
+      "$ref": "#/components/schemas/AuditLogResponse"
+     }
+    },
+    "page": {
+     "type": "integer",
+     "format": "int32"
+    },
+    "size": {
+     "type": "integer",
+     "format": "int32"
+    },
+    "total": {
+     "type": "integer",
+     "format": "int64"
+    }
+   }
+  },
+  "PageResultSystemAdminUserResponse": {
+   "properties": {
+    "items": {
+     "type": "array",
+     "items": {
+      "$ref": "#/components/schemas/SystemAdminUserResponse"
+     }
+    },
+    "page": {
+     "type": "integer",
+     "format": "int32"
+    },
+    "size": {
+     "type": "integer",
+     "format": "int32"
+    },
+    "total": {
+     "type": "integer",
+     "format": "int64"
+    }
+   }
+  },
+  "AccountingAccountNode": {
+   "properties": {
+    "id": {
+     "type": "integer",
+     "format": "int64"
+    },
+    "code": {
+     "type": "string"
+    },
+    "name": {
+     "type": "string"
+    },
+    "type": {
+     "type": "string",
+     "enum": [
+      "ASSET",
+      "LIABILITY",
+      "EQUITY",
+      "REVENUE",
+      "EXPENSE"
+     ]
+    },
+    "parentAccountId": {
+     "type": "integer",
+     "format": "int64"
+    },
+    "active": {
+     "type": "boolean"
+    },
+    "children": {
+     "type": "array",
+     "items": {
+      "$ref": "#/components/schemas/AccountingAccountNode"
+     }
+    }
+   }
+  }
+ }
+}

@@ -1,0 +1,108 @@
+html,
+body,
+#root {
+  height: 100%;
+  margin: 0;
+}
+body {
+  background: #f3f5f4;
+}
+.num {
+  font-variant-numeric: tabular-nums;
+}
+.page {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+.page-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+.filter-bar {
+  row-gap: 12px;
+  margin-bottom: 12px;
+}
+.list-meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 8px;
+}
+.app-logo {
+  height: 56px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 0 20px;
+  color: #fff;
+  font-weight: 700;
+  font-size: 16px;
+  white-space: nowrap;
+  overflow: hidden;
+}
+.app-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 20px !important;
+  border-bottom: 1px solid #e8ecea;
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+.login-wrap {
+  min-height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, #0f2a1d 0%, #1f7a4d 100%);
+}
+.stat-card .ant-statistic-title {
+  margin-bottom: 2px;
+}
+.board-col {
+  background: #eef2f0;
+  border-radius: 8px;
+  padding: 12px;
+  min-height: 300px;
+}
+.round-card {
+  cursor: pointer;
+  margin-bottom: 10px;
+}
+.round-card:hover {
+  border-color: #1f7a4d;
+}
+.cal-table td {
+  vertical-align: top;
+}
+.cal-cell {
+  min-height: 44px;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+.cal-booking {
+  font-size: 12px;
+  padding: 2px 6px;
+  border-radius: 4px;
+  cursor: pointer;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.score-table .ant-table-cell {
+  text-align: center;
+}
+.data-view .ant-descriptions-item-label {
+  width: 140px;
+}
+@media (max-width: 768px) {
+  .page-header {
+    align-items: flex-start;
+  }
+}
